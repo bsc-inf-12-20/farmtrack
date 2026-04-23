@@ -1,0 +1,73 @@
+{
+  "@@locale": "en",
+  "appName": "FarmTrack Malawi",
+  "appSubtitle": "Ministry of Agriculture · Farmer Portal",
+  "signIn": "Sign In",
+  "signOut": "Sign Out",
+  "signOutConfirmTitle": "Sign out?",
+  "signOutConfirmBody": "You will need your phone number to sign back in.",
+  "cancel": "Cancel",
+  "phoneNumber": "Phone Number",
+  "phoneHint": "+265 999 000 000",
+  "enterOtp": "Enter verification code",
+  "otpSentTo": "A 6-digit code was sent to {phone}",
+  "@otpSentTo": {
+    "placeholders": { "phone": { "type": "String" } }
+  },
+  "verify": "Verify",
+  "resendCode": "Resend code",
+  "sendCode": "Send Code",
+  "invalidPhone": "Please enter a valid Malawi phone number.",
+  "invalidOtp": "Incorrect code. Please try again.",
+  "helpLine": "Need help? Call 0800 123 456 (toll-free)",
+  "season": "Season {season} · Planting Phase",
+  "@season": {
+    "placeholders": { "season": { "type": "String" } }
+  },
+  "hello": "Hello, {name}",
+  "@hello": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "quickActions": "Quick Actions",
+  "myCoupons": "My Coupons",
+  "findDealer": "Find Dealer",
+  "myProfile": "My Profile",
+  "help": "Help",
+  "inputCoupons": "Input Coupons",
+  "viewAll": "View all →",
+  "total": "Total",
+  "pending": "Pending",
+  "redeemed": "Redeemed",
+  "available": "Available",
+  "registrationVerified": "Registration Verified",
+  "registrationPending": "Registration Pending",
+  "farmDetails": "Farm size: {size} ha · NID confirmed",
+  "@farmDetails": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "active": "Active",
+  "nearbyDealers": "Nearby Agro-Dealers",
+  "searchDealers": "Search dealers...",
+  "tapToShowQr": "Tap to show QR",
+  "couponWarning": "This coupon can only be redeemed once. Do not share your QR code.",
+  "showThisTo": "Show this QR code to: {dealer}",
+  "@showThisTo": {
+    "placeholders": { "dealer": { "type": "String" } }
+  },
+  "myProfileTitle": "My Profile",
+  "district": "District",
+  "village": "Village",
+  "phone": "Phone",
+  "farmSize": "Farm Size",
+  "hectares": "{size} hectares",
+  "@hectares": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "registrationStatus": "Registration Status",
+  "offlineBanner": "You are offline. Showing cached data.",
+  "helpSupport": "Help & Support",
+  "helpAvailability": "Available Mon–Fri, 7am–5pm",
+  "language": "Language",
+  "english": "English",
+  "chichewa": "Chichewa"
+}

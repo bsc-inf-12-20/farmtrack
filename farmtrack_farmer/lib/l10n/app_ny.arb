@@ -1,0 +1,73 @@
+{
+  "@@locale": "ny",
+  "appName": "FarmTrack Malawi",
+  "appSubtitle": "Unduna wa Ulimi · Chipinda cha Mlimi",
+  "signIn": "Lowani",
+  "signOut": "Tulukani",
+  "signOutConfirmTitle": "Mukufuna kutuluka?",
+  "signOutConfirmBody": "Mufunika nambala yanu ya foni kulowanso.",
+  "cancel": "Lekani",
+  "phoneNumber": "Nambala ya Foni",
+  "phoneHint": "+265 999 000 000",
+  "enterOtp": "Lowetsani nambala yotsimikizira",
+  "otpSentTo": "Nambala ya manambala 6 itumizidwa ku {phone}",
+  "@otpSentTo": {
+    "placeholders": { "phone": { "type": "String" } }
+  },
+  "verify": "Tsimikizani",
+  "resendCode": "Tumizaninso nambala",
+  "sendCode": "Tumizani Nambala",
+  "invalidPhone": "Lowetsani nambala yabwino ya foni ya Malawi.",
+  "invalidOtp": "Nambala yolakwika. Yesaninso.",
+  "helpLine": "Mukufuna thandizo? Imbani 0800 123 456 (mfuli)",
+  "season": "Nyengo {season} · Nthawi ya Kulima",
+  "@season": {
+    "placeholders": { "season": { "type": "String" } }
+  },
+  "hello": "Moni, {name}",
+  "@hello": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "quickActions": "Zochita Msanga",
+  "myCoupons": "Makuponi Anga",
+  "findDealer": "Pezani Wogulitsa",
+  "myProfile": "Mbiri Yanga",
+  "help": "Thandizo",
+  "inputCoupons": "Makuponi a Zofunikira",
+  "viewAll": "Onani zonse →",
+  "total": "Zonse",
+  "pending": "Zikudikira",
+  "redeemed": "Zagwiritsidwa",
+  "available": "Zilipo",
+  "registrationVerified": "Kulembetsa Kutsimikiziwa",
+  "registrationPending": "Kulembetsa Kukudikira",
+  "farmDetails": "Kukula kwa munda: {size} ha · NID yotsimikiziwa",
+  "@farmDetails": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "active": "Wogwira ntchito",
+  "nearbyDealers": "Agulitsa Pafupi",
+  "searchDealers": "Sakani agulitsa...",
+  "tapToShowQr": "Dotani kuwonetsa QR",
+  "couponWarning": "Kuponi izi zingagwiritsidwe ntchito kamodzi kokha. Musagawane nambala yanu ya QR.",
+  "showThisTo": "Onetsa QR iyi kwa: {dealer}",
+  "@showThisTo": {
+    "placeholders": { "dealer": { "type": "String" } }
+  },
+  "myProfileTitle": "Mbiri Yanga",
+  "district": "Boma",
+  "village": "Mudzi",
+  "phone": "Foni",
+  "farmSize": "Kukula kwa Munda",
+  "hectares": "{size} ma-hectare",
+  "@hectares": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "registrationStatus": "Mkhalidwe wa Kulembetsa",
+  "offlineBanner": "Mulibe intaneti. Mukuwonetsa deta yosungidwa.",
+  "helpSupport": "Thandizo",
+  "helpAvailability": "Lun–Lol, 7am–5pm",
+  "language": "Chilankhulo",
+  "english": "Chingerezi",
+  "chichewa": "Chichewa"
+}

@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmTrack Malawi — Agricultural Input Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green-50:#EAF3DE;--green-100:#C0DD97;--green-200:#97C459;--green-400:#639922;--green-600:#3B6D11;--green-800:#27500A;--green-900:#173404;
+  --teal-50:#E1F5EE;--teal-400:#1D9E75;--teal-600:#0F6E56;
+  --amber-50:#FAEEDA;--amber-200:#FAC775;--amber-400:#EF9F27;--amber-600:#BA7517;--amber-800:#633806;
+  --coral-50:#FAECE7;--coral-400:#D85A30;--coral-600:#993C1D;
+  --red-50:#FCEBEB;--red-400:#E24B4A;--red-600:#A32D2D;
+  --blue-50:#E6F1FB;--blue-400:#378ADD;--blue-600:#185FA5;
+  --gray-50:#F1EFE8;--gray-100:#D3D1C7;--gray-200:#B4B2A9;--gray-400:#888780;--gray-600:#5F5E5A;
+  --bg:#F7F6F2;--surface:#FFFFFF;--border:#E8E6E0;--border-strong:#D3D1C7;
+  --text:#1A1A18;--text-2:#5F5E5A;--text-3:#888780;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --r:8px;--r-lg:12px;--r-xl:16px;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;display:flex;height:100vh;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:230px;min-width:230px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow-y:auto}
+.logo-zone{padding:18px 16px 14px;border-bottom:1px solid var(--border)}
+.logo-lockup{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;background:var(--green-600);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:20px;height:20px;fill:white}
+.logo-name{font-size:15px;font-weight:600;color:var(--text);letter-spacing:-.3px}
+.logo-country{font-size:11px;color:var(--text-3);margin-top:1px}
+.season-badge{margin-top:10px;display:inline-flex;align-items:center;gap:5px;background:var(--green-50);color:var(--green-600);font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px}
+.season-dot{width:5px;height:5px;border-radius:50%;background:var(--green-400)}
+
+.nav-group{padding:8px 8px 0}
+.nav-group-label{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);padding:8px 8px 4px}
+.nav-btn{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border-radius:var(--r);background:none;border:none;cursor:pointer;font-family:var(--font);font-size:12.5px;color:var(--text-2);text-align:left;transition:background .12s,color .12s}
+.nav-btn:hover{background:var(--gray-50);color:var(--text)}
+.nav-btn.active{background:var(--green-50);color:var(--green-600);font-weight:500}
+.nav-icon{width:16px;height:16px;flex-shrink:0;opacity:.6}
+.nav-btn.active .nav-icon{opacity:1}
+.nav-badge{margin-left:auto;background:var(--coral-50);color:var(--coral-600);font-size:9px;font-weight:600;padding:2px 6px;border-radius:10px}
+.nav-badge.green{background:var(--green-50);color:var(--green-600)}
+.sidebar-bottom{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border)}
+.user-row{display:flex;align-items:center;gap:9px}
+.user-av{width:30px;height:30px;border-radius:50%;background:var(--green-600);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:white;flex-shrink:0}
+.user-name{font-size:12px;font-weight:500;color:var(--text)}
+.user-role{font-size:10px;color:var(--text-3)}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar-left{display:flex;flex-direction:column}
+.page-title{font-size:14px;font-weight:600;color:var(--text)}
+.page-breadcrumb{font-size:11px;color:var(--text-3)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.tb-btn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--r);border:1px solid var(--border);background:none;cursor:pointer;font-family:var(--font);font-size:12px;color:var(--text-2);transition:background .12s}
+.tb-btn:hover{background:var(--gray-50)}
+.tb-btn.primary{background:var(--green-600);color:white;border-color:var(--green-600)}
+.tb-btn.primary:hover{background:var(--green-800)}
+.alert-chip{display:flex;align-items:center;gap:5px;padding:5px 10px;background:var(--coral-50);color:var(--coral-600);border-radius:20px;font-size:11px;font-weight:500;cursor:pointer}
+.alert-pulse{width:6px;height:6px;border-radius:50%;background:var(--coral-400);animation:pulse 1.5s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.content{flex:1;overflow-y:auto;padding:20px 24px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px 18px}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:12.5px;font-weight:600;color:var(--text)}
+.card-link{font-size:11px;color:var(--green-600);cursor:pointer;background:none;border:none;font-family:var(--font)}
+
+/* METRICS */
+.metrics-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;position:relative;overflow:hidden}
+.metric::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:0 2px 2px 0}
+.metric.green::before{background:var(--green-400)}
+.metric.teal::before{background:var(--teal-400)}
+.metric.amber::before{background:var(--amber-400)}
+.metric.coral::before{background:var(--coral-400)}
+.metric-lbl{font-size:10.5px;color:var(--text-3);margin-bottom:5px;font-weight:500}
+.metric-val{font-size:22px;font-weight:600;color:var(--text);letter-spacing:-.5px;line-height:1}
+.metric-sub{font-size:10.5px;margin-top:5px}
+.metric-sub.up{color:var(--green-600)}
+.metric-sub.warn{color:var(--amber-600)}
+.metric-sub.down{color:var(--coral-600)}
+
+/* STATUS BADGES */
+.badge{display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;letter-spacing:.02em}
+.badge.green{background:var(--green-50);color:var(--green-600)}
+.badge.amber{background:var(--amber-50);color:var(--amber-600)}
+.badge.red{background:var(--coral-50);color:var(--coral-600)}
+.badge.blue{background:var(--blue-50);color:var(--blue-600)}
+.badge.gray{background:var(--gray-50);color:var(--gray-600)}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:0 10px 8px 0;border-bottom:1px solid var(--border)}
+.tbl td{padding:10px 10px 10px 0;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--gray-50)}
+.mono{font-family:var(--mono);font-size:11px;color:var(--text-2)}
+
+/* PROGRESS */
+.prog-track{height:5px;background:var(--gray-50);border-radius:20px;overflow:hidden}
+.prog-fill{height:100%;border-radius:20px;transition:width .4s}
+
+/* FORMS */
+.form-grid{display:grid;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:11px;font-weight:500;color:var(--text-2)}
+.form-input{padding:8px 11px;border:1px solid var(--border);border-radius:var(--r);font-family:var(--font);font-size:12.5px;color:var(--text);background:var(--surface);outline:none;transition:border .12s}
+.form-input:focus{border-color:var(--green-400)}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.form-submit{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;padding-top:14px;border-top:1px solid var(--border)}
+.btn{padding:8px 16px;border-radius:var(--r);border:1px solid var(--border);background:none;cursor:pointer;font-family:var(--font);font-size:12.5px;font-weight:500;transition:all .12s}
+.btn:hover{background:var(--gray-50)}
+.btn.primary{background:var(--green-600);color:white;border-color:var(--green-600)}
+.btn.primary:hover{background:var(--green-800)}
+.btn.danger{background:var(--coral-50);color:var(--coral-600);border-color:var(--coral-400)}
+
+/* QR MOCK */
+.qr-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:60px;height:60px;padding:4px;border:1px solid var(--border);border-radius:4px}
+.qr-cell{border-radius:1px}
+
+/* CHARTS (CSS bars) */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar-seg{width:100%;border-radius:3px 3px 0 0;transition:height .4s}
+.bar-lbl{font-size:9px;color:var(--text-3)}
+.bar-val{font-size:9px;color:var(--text-2);font-weight:500}
+
+/* PAGES */
+.page{display:none;flex-direction:column;gap:14px}
+.page.active{display:flex}
+
+/* FRAUD ITEMS */
+.fraud-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.fraud-item:last-child{border-bottom:none}
+.fraud-icon-box{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.fraud-title{font-size:12.5px;font-weight:600;color:var(--text)}
+.fraud-desc{font-size:11px;color:var(--text-2);margin-top:2px}
+.fraud-meta{font-size:10px;color:var(--text-3);margin-top:3px}
+
+/* MAP VISUAL */
+.map-canvas{background:var(--green-50);border-radius:var(--r);height:200px;position:relative;overflow:hidden;border:1px solid var(--green-100)}
+.map-dot{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+.map-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid currentColor;opacity:.3;animation:ripple 2s ease-out infinite}
+@keyframes ripple{0%{transform:scale(1);opacity:.3}100%{transform:scale(2.5);opacity:0}}
+.map-lbl{font-size:9px;font-weight:600;position:absolute;transform:translateX(-50%);white-space:nowrap;color:var(--green-800)}
+
+/* COUPON CARD */
+.coupon-card{background:linear-gradient(135deg,var(--green-600) 0%,var(--green-800) 100%);border-radius:var(--r-xl);padding:20px;color:white;position:relative;overflow:hidden}
+.coupon-card::before{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07)}
+.coupon-card::after{content:'';position:absolute;right:20px;bottom:-40px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+
+/* STAT ROW */
+.stat-row{display:flex;gap:10px;margin-bottom:14px}
+.stat-box{flex:1;background:var(--gray-50);border-radius:var(--r);padding:11px 14px}
+.stat-lbl{font-size:10px;color:var(--text-3);margin-bottom:3px}
+.stat-val{font-size:17px;font-weight:600;color:var(--text)}
+
+/* SEARCH BAR */
+.search-bar{display:flex;gap:8px;margin-bottom:14px}
+.search-input{flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r);font-family:var(--font);font-size:12.5px;outline:none;background:var(--surface)}
+.search-input:focus{border-color:var(--green-400)}
+
+/* SECTION GRID */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* DIST BAR ROW */
+.dist-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.dist-row:last-child{border-bottom:none}
+.dist-name{font-size:11.5px;color:var(--text);width:80px;flex-shrink:0}
+.dist-bar-bg{flex:1;height:5px;background:var(--gray-50);border-radius:20px;overflow:hidden}
+.dist-fill{height:100%;border-radius:20px}
+.dist-pct{font-size:11px;color:var(--text-2);width:34px;text-align:right;font-family:var(--mono)}
+
+/* NOTIFICATION TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--text);color:white;padding:10px 16px;border-radius:var(--r-lg);font-size:12px;font-weight:500;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none;z-index:999}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* DEALER CARD */
+.dealer-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;background:var(--surface)}
+.dealer-name{font-size:13px;font-weight:600;color:var(--text)}
+.dealer-id{font-family:var(--mono);font-size:10px;color:var(--text-3)}
+.dealer-stats{display:flex;gap:10px;margin-top:10px}
+.dealer-stat{flex:1;background:var(--gray-50);border-radius:var(--r);padding:8px 10px}
+.dealer-stat-lbl{font-size:9.5px;color:var(--text-3)}
+.dealer-stat-val{font-size:14px;font-weight:600;color:var(--text)}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="logo-zone">
+    <div class="logo-lockup">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 20.33L5.71 21l1-2.3A4.49 4.49 0 008 19c8 0 5-8 13-11l-4 0z"/><path d="M10.22 5.67L7.59 3.07C7.19 2.67 6.54 2.67 6.14 3.07L3.51 5.67C3.11 6.06 3.11 6.7 3.5 7.1l2.63 2.63L10.22 5.67z" opacity=".5"/></svg>
+      </div>
+      <div>
+        <div class="logo-name">FarmTrack</div>
+        <div class="logo-country">Malawi · Ministry of Agriculture</div>
+      </div>
+    </div>
+    <div class="season-badge"><div class="season-dot"></div>Season 2024/25 · Planting Phase</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Overview</div>
+    <button class="nav-btn active" onclick="nav('dashboard',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-btn" onclick="nav('analytics',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 12h2V8H2v4zm3 2h2V6H5v8zm3-6h2v4H8v-4zm3 1h2v3h-2v-3z"/></svg>
+      Analytics
+    </button>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Farmers</div>
+    <button class="nav-btn" onclick="nav('registry',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><circle cx="6" cy="5" r="3"/><path d="M1 14c0-3.3 2.2-6 5-6s5 2.7 5 6H1z"/><path d="M11 6c1.7 0 3 1.3 3 3v5h-3V9.5C11 8 11 6 11 6z" opacity=".5"/></svg>
+      Farmer Registry
+    </button>
+    <button class="nav-btn" onclick="nav('register',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a1 1 0 011 1v3h3a1 1 0 010 2h-3v3a1 1 0 01-2 0V9H4a1 1 0 010-2h3V4a1 1 0 011-1z"/></svg>
+      Register Farmer
+    </button>
+    <button class="nav-btn" onclick="nav('coupons',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M1 7h14" stroke="white" stroke-width="1.5"/></svg>
+      QR Coupons
+    </button>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Distribution</div>
+    <button class="nav-btn" onclick="nav('distribution',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12l-2 5H4L2 3z"/><circle cx="5" cy="13" r="1.5"/><circle cx="11" cy="13" r="1.5"/></svg>
+      Input Tracking
+    </button>
+    <button class="nav-btn" onclick="nav('dealers',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h12l1 4H1L2 2z"/><rect x="1" y="6" width="14" height="8" rx="1"/></svg>
+      Agro-Dealers
+    </button>
+    <button class="nav-btn" onclick="nav('stock',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="8" width="12" height="6" rx="1"/><rect x="4" y="5" width="8" height="4" rx="1" opacity=".6"/><rect x="6" y="2" width="4" height="4" rx="1" opacity=".3"/></svg>
+      Stock Levels
+    </button>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Compliance</div>
+    <button class="nav-btn" onclick="nav('fraud',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L1 14h14L8 1zm0 3l5 8H3l5-8z" opacity=".3"/><path d="M8 1L1 14h14L8 1z"/><rect x="7" y="7" width="2" height="4"/><rect x="7" y="12" width="2" height="2"/></svg>
+      Fraud Alerts
+      <span class="nav-badge">3</span>
+    </button>
+    <button class="nav-btn" onclick="nav('audit',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="1" width="12" height="14" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h4" stroke="white" stroke-width="1.2"/></svg>
+      Audit Log
+    </button>
+    <button class="nav-btn" onclick="nav('reports',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1h10a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V2a1 1 0 011-1zm2 4h6M5 8h6M5 11h4"/></svg>
+      Reports
+    </button>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Administration</div>
+    <button class="nav-btn" onclick="nav('districts',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5 5 0 100 10A5 5 0 008 1zm0 8a3 3 0 110-6 3 3 0 010 6z"/><path d="M8 11v4M4 13l4-2 4 2" opacity=".5"/></svg>
+      Districts
+    </button>
+    <button class="nav-btn" onclick="nav('settings',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 5a3 3 0 100 6A3 3 0 008 5zm0 4a1 1 0 110-2 1 1 0 010 2z"/><path d="M14 8l-1.5-2.6-2.5.7-1-2.1H7L6 6.1l-2.5-.7L2 8l1.5 2.6 2.5-.7 1 2.1h2l1-2.1 2.5.7L14 8z" opacity=".5"/></svg>
+      Settings
+    </button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="user-row">
+      <div class="user-av">JM</div>
+      <div>
+        <div class="user-name">James Mwale</div>
+        <div class="user-role">National Admin · MoA</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN AREA -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="page-title" id="page-title">National Overview Dashboard</div>
+      <div class="page-breadcrumb" id="page-breadcrumb">FarmTrack Malawi · March 15, 2025</div>
+    </div>
+    <div class="topbar-right">
+      <div class="alert-chip" onclick="nav('fraud',document.querySelector('[data-page=fraud]'))">
+        <div class="alert-pulse"></div>3 active fraud alerts
+      </div>
+      <button class="tb-btn" onclick="showToast('Data exported successfully')">↓ Export</button>
+      <button class="tb-btn primary" onclick="nav('register',document.querySelector('[data-page=register]'))">+ Register Farmer</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div id="page-dashboard" class="page active">
+      <div class="metrics-row">
+        <div class="metric green">
+          <div class="metric-lbl">Registered Farmers</div>
+          <div class="metric-val">847,302</div>
+          <div class="metric-sub up">↑ 12,450 this month</div>
+        </div>
+        <div class="metric teal">
+          <div class="metric-lbl">Coupons Redeemed</div>
+          <div class="metric-val">614,881</div>
+          <div class="metric-sub up">72.6% redemption rate</div>
+        </div>
+        <div class="metric amber">
+          <div class="metric-lbl">Fertilizer Distributed</div>
+          <div class="metric-val">123,440 t</div>
+          <div class="metric-sub warn">68% of national target</div>
+        </div>
+        <div class="metric coral">
+          <div class="metric-lbl">Fraud Flags (Total)</div>
+          <div class="metric-val">38</div>
+          <div class="metric-sub down">3 unresolved today</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">District Distribution Progress</div>
+            <button class="card-link" onclick="nav('distribution',document.querySelector('[data-page=distribution]'))">View all →</button>
+          </div>
+          <div class="dist-row"><div class="dist-name">Lilongwe</div><div class="dist-bar-bg"><div class="dist-fill" style="width:92%;background:var(--green-400)"></div></div><div class="dist-pct">92%</div><span class="badge green">On track</span></div>
+          <div class="dist-row"><div class="dist-name">Blantyre</div><div class="dist-bar-bg"><div class="dist-fill" style="width:84%;background:var(--green-400)"></div></div><div class="dist-pct">84%</div><span class="badge green">On track</span></div>
+          <div class="dist-row"><div class="dist-name">Zomba</div><div class="dist-bar-bg"><div class="dist-fill" style="width:77%;background:var(--green-200)"></div></div><div class="dist-pct">77%</div><span class="badge green">On track</span></div>
+          <div class="dist-row"><div class="dist-name">Mzuzu</div><div class="dist-bar-bg"><div class="dist-fill" style="width:61%;background:var(--amber-400)"></div></div><div class="dist-pct">61%</div><span class="badge amber">Delayed</span></div>
+          <div class="dist-row"><div class="dist-name">Salima</div><div class="dist-bar-bg"><div class="dist-fill" style="width:58%;background:var(--amber-400)"></div></div><div class="dist-pct">58%</div><span class="badge amber">Delayed</span></div>
+          <div class="dist-row"><div class="dist-name">Kasungu</div><div class="dist-bar-bg"><div class="dist-fill" style="width:43%;background:var(--coral-400)"></div></div><div class="dist-pct">43%</div><span class="badge red">Critical</span></div>
+          <div class="dist-row"><div class="dist-name">Dedza</div><div class="dist-bar-bg"><div class="dist-fill" style="width:70%;background:var(--green-200)"></div></div><div class="dist-pct">70%</div><span class="badge green">On track</span></div>
+          <div class="dist-row"><div class="dist-name">Mangochi</div><div class="dist-bar-bg"><div class="dist-fill" style="width:55%;background:var(--amber-400)"></div></div><div class="dist-pct">55%</div><span class="badge amber">Delayed</span></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title">GPS Distribution Map</div>
+              <button class="card-link">Full map →</button>
+            </div>
+            <div class="map-canvas">
+              <!-- Approximate Malawi shape dots -->
+              <div class="map-dot" style="width:22px;height:22px;background:var(--green-400);color:var(--green-400);left:52%;top:35%"></div>
+              <div class="map-lbl" style="left:52%;top:23%;color:var(--green-800)">Lilongwe</div>
+              <div class="map-dot" style="width:16px;height:16px;background:var(--green-200);color:var(--green-200);left:58%;top:68%"></div>
+              <div class="map-lbl" style="left:62%;top:72%;color:var(--green-800)">Blantyre</div>
+              <div class="map-dot" style="width:12px;height:12px;background:var(--amber-400);color:var(--amber-400);left:40%;top:15%"></div>
+              <div class="map-lbl" style="left:22%;top:10%;color:var(--green-800)">Mzuzu</div>
+              <div class="map-dot" style="width:14px;height:14px;background:var(--green-200);color:var(--green-200);left:62%;top:55%"></div>
+              <div class="map-lbl" style="left:66%;top:59%;color:var(--green-800)">Zomba</div>
+              <div class="map-dot" style="width:10px;height:10px;background:var(--coral-400);color:var(--coral-400);left:44%;top:28%"></div>
+              <div class="map-lbl" style="left:28%;top:28%;color:var(--coral-600)">Kasungu ⚠</div>
+              <div class="map-dot" style="width:9px;height:9px;background:var(--green-200);color:var(--green-200);left:58%;top:44%"></div>
+              <div class="map-dot" style="width:8px;height:8px;background:var(--amber-200);color:var(--amber-200);left:50%;top:52%"></div>
+              <div class="map-dot" style="width:11px;height:11px;background:var(--green-200);color:var(--green-200);left:45%;top:60%"></div>
+              <div style="position:absolute;bottom:8px;left:8px;display:flex;gap:8px">
+                <span style="font-size:9px;display:flex;align-items:center;gap:3px;color:var(--green-600)"><span style="width:8px;height:8px;background:var(--green-400);border-radius:50%;display:inline-block"></span>High</span>
+                <span style="font-size:9px;display:flex;align-items:center;gap:3px;color:var(--amber-600)"><span style="width:8px;height:8px;background:var(--amber-400);border-radius:50%;display:inline-block"></span>Medium</span>
+                <span style="font-size:9px;display:flex;align-items:center;gap:3px;color:var(--coral-600)"><span style="width:8px;height:8px;background:var(--coral-400);border-radius:50%;display:inline-block"></span>Critical</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">Input Target Progress</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span>Urea Fertilizer</span><span style="color:var(--text-2)">123,440 / 181,500 t</span></div><div class="prog-track"><div class="prog-fill" style="width:68%;background:var(--green-400)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span>Maize Seed Packs</span><span style="color:var(--text-2)">688,500 / 850,000</span></div><div class="prog-track"><div class="prog-fill" style="width:81%;background:var(--teal-400)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span>CAN Fertilizer</span><span style="color:var(--text-2)">39,600 / 90,000 t</span></div><div class="prog-track"><div class="prog-fill" style="width:44%;background:var(--amber-400)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span>Herbicide Sachets</span><span style="color:var(--text-2)">210,000 / 320,000</span></div><div class="prog-track"><div class="prog-fill" style="width:66%;background:var(--green-200)"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Recent Registrations</div><button class="card-link" onclick="nav('registry',document.querySelector('[data-page=registry]'))">Registry →</button></div>
+          <table class="tbl">
+            <thead><tr><th>Farmer ID</th><th>Name</th><th>District</th><th>NID</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">FT-204812</td><td>Agnes Phiri</td><td>Zomba</td><td class="mono">49203821</td><td><span class="badge green">Verified</span></td></tr>
+              <tr><td class="mono">FT-204799</td><td>John Banda</td><td>Lilongwe</td><td class="mono">38201745</td><td><span class="badge green">Verified</span></td></tr>
+              <tr><td class="mono">FT-204754</td><td>Mary Tembo</td><td>Mzuzu</td><td class="mono">50192038</td><td><span class="badge amber">Pending</span></td></tr>
+              <tr><td class="mono">FT-204731</td><td>Peter Chirwa</td><td>Kasungu</td><td class="mono">—</td><td><span class="badge red">Flagged</span></td></tr>
+              <tr><td class="mono">FT-204720</td><td>Grace Mbewe</td><td>Salima</td><td class="mono">41087623</td><td><span class="badge green">Verified</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Fraud Alerts</div><button class="card-link" onclick="nav('fraud',document.querySelector('[data-page=fraud]'))">All alerts →</button></div>
+          <div class="fraud-item">
+            <div class="fraud-icon-box" style="background:var(--coral-50)">⚠️</div>
+            <div><div class="fraud-title">Duplicate NID Detected</div><div class="fraud-desc">National ID used across 3 farmer registrations · Kasungu District</div><div class="fraud-meta">Today 09:14 · Auto-flagged by system</div><span class="badge red" style="margin-top:4px;display:inline-flex">High Priority</span></div>
+          </div>
+          <div class="fraud-item">
+            <div class="fraud-icon-box" style="background:var(--amber-50)">📍</div>
+            <div><div class="fraud-title">Out-of-Zone QR Scan</div><div class="fraud-desc">Coupon FT-C9812 scanned 140km from registered farm GPS · Mzuzu</div><div class="fraud-meta">Today 07:52 · Auto-blocked</div><span class="badge amber" style="margin-top:4px;display:inline-flex">Medium</span></div>
+          </div>
+          <div class="fraud-item">
+            <div class="fraud-icon-box" style="background:var(--amber-50)">🏪</div>
+            <div><div class="fraud-title">Dealer Overstocking Claim</div><div class="fraud-desc">Agro-dealer MZ-0044 claimed 340% above allocated quota · Mzuzu</div><div class="fraud-meta">Yesterday 18:30 · Under review</div><span class="badge amber" style="margin-top:4px;display:inline-flex">Medium</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ANALYTICS ═══ -->
+    <div id="page-analytics" class="page">
+      <div class="metrics-row">
+        <div class="metric green"><div class="metric-lbl">Total Beneficiaries</div><div class="metric-val">614,881</div><div class="metric-sub up">↑ 8.4% vs last season</div></div>
+        <div class="metric teal"><div class="metric-lbl">Avg. Farm Size</div><div class="metric-val">1.2 ha</div><div class="metric-sub up">Smallholders 91%</div></div>
+        <div class="metric amber"><div class="metric-lbl">Cost per Beneficiary</div><div class="metric-val">MK 28,400</div><div class="metric-sub warn">↑ 3.1% vs target</div></div>
+        <div class="metric coral"><div class="metric-lbl">Coupon Expiry Rate</div><div class="metric-val">4.2%</div><div class="metric-sub down">↑ from 2.8% last yr</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Monthly Redemption Trend</div></div>
+          <div class="bar-chart" style="height:120px;margin-top:8px">
+            <div class="bar-col"><div class="bar-val">42k</div><div class="bar-seg" style="height:35%;background:var(--green-100)"></div><div class="bar-lbl">Oct</div></div>
+            <div class="bar-col"><div class="bar-val">68k</div><div class="bar-seg" style="height:56%;background:var(--green-200)"></div><div class="bar-lbl">Nov</div></div>
+            <div class="bar-col"><div class="bar-val">115k</div><div class="bar-seg" style="height:74%;background:var(--green-400)"></div><div class="bar-lbl">Dec</div></div>
+            <div class="bar-col"><div class="bar-val">142k</div><div class="bar-seg" style="height:92%;background:var(--green-600)"></div><div class="bar-lbl">Jan</div></div>
+            <div class="bar-col"><div class="bar-val">138k</div><div class="bar-seg" style="height:89%;background:var(--green-400)"></div><div class="bar-lbl">Feb</div></div>
+            <div class="bar-col"><div class="bar-val">110k</div><div class="bar-seg" style="height:71%;background:var(--green-200)"></div><div class="bar-lbl">Mar</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Gender Distribution</div></div>
+          <div style="display:flex;gap:16px;align-items:center;margin-top:8px">
+            <svg viewBox="0 0 100 100" width="100" height="100">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="var(--green-100)" stroke-width="18"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="var(--green-400)" stroke-width="18" stroke-dasharray="163 88" stroke-dashoffset="25" transform="rotate(-90 50 50)"/>
+            </svg>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div><div style="display:flex;align-items:center;gap:6px"><div style="width:10px;height:10px;border-radius:2px;background:var(--green-400)"></div><span style="font-size:12px">Female — 65%</span></div><div style="font-size:11px;color:var(--text-3)">549,746 farmers</div></div>
+              <div><div style="display:flex;align-items:center;gap:6px"><div style="width:10px;height:10px;border-radius:2px;background:var(--green-100)"></div><span style="font-size:12px">Male — 35%</span></div><div style="font-size:11px;color:var(--text-3)">297,556 farmers</div></div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:12px;font-size:11px;color:var(--text-2)">Programme target: ≥60% female beneficiaries · <span style="color:var(--green-600);font-weight:600">✓ Achieved</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">District Performance Summary</div></div>
+        <table class="tbl">
+          <thead><tr><th>District</th><th>Registered</th><th>Redeemed</th><th>Redemption %</th><th>Urea (t)</th><th>Maize Packs</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Lilongwe</td><td>182,400</td><td>167,808</td><td><div style="display:flex;align-items:center;gap:6px"><div class="prog-track" style="width:60px"><div class="prog-fill" style="width:92%;background:var(--green-400)"></div></div>92%</div></td><td>28,200</td><td>145,000</td><td><span class="badge green">On track</span></td></tr>
+            <tr><td>Blantyre</td><td>124,000</td><td>104,160</td><td><div style="display:flex;align-items:center;gap:6px"><div class="prog-track" style="width:60px"><div class="prog-fill" style="width:84%;background:var(--green-400)"></div></div>84%</div></td><td>19,100</td><td>98,200</td><td><span class="badge green">On track</span></td></tr>
+            <tr><td>Zomba</td><td>98,200</td><td>75,614</td><td><div style="display:flex;align-items:center;gap:6px"><div class="prog-track" style="width:60px"><div class="prog-fill" style="width:77%;background:var(--green-200)"></div></div>77%</div></td><td>14,800</td><td>76,400</td><td><span class="badge green">On track</span></td></tr>
+            <tr><td>Mzuzu</td><td>87,400</td><td>53,314</td><td><div style="display:flex;align-items:center;gap:6px"><div class="prog-track" style="width:60px"><div class="prog-fill" style="width:61%;background:var(--amber-400)"></div></div>61%</div></td><td>11,200</td><td>62,100</td><td><span class="badge amber">Delayed</span></td></tr>
+            <tr><td>Kasungu</td><td>76,800</td><td>33,024</td><td><div style="display:flex;align-items:center;gap:6px"><div class="prog-track" style="width:60px"><div class="prog-fill" style="width:43%;background:var(--coral-400)"></div></div>43%</div></td><td>8,400</td><td>44,800</td><td><span class="badge red">Critical</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ FARMER REGISTRY ═══ -->
+    <div id="page-registry" class="page">
+
+      <!-- SUMMARY STATS (dynamic) -->
+      <div class="stat-row" id="reg-stats">
+        <div class="stat-box"><div class="stat-lbl">Showing</div><div class="stat-val" id="reg-count">20</div></div>
+        <div class="stat-box"><div class="stat-lbl">Verified</div><div class="stat-val" style="color:var(--green-600)" id="reg-verified">16</div></div>
+        <div class="stat-box"><div class="stat-lbl">Pending</div><div class="stat-val" style="color:var(--amber-600)" id="reg-pending">2</div></div>
+        <div class="stat-box"><div class="stat-lbl">Flagged</div><div class="stat-val" style="color:var(--coral-600)" id="reg-flagged">2</div></div>
+      </div>
+
+      <!-- LOCATION BREADCRUMB TRAIL -->
+      <div id="location-breadcrumb" style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-3);margin-bottom:4px;flex-wrap:wrap">
+        <span id="bc-national" style="color:var(--green-600);font-weight:500;cursor:pointer" onclick="resetToNational()">🇲🇼 All Malawi</span>
+        <span id="bc-region" style="display:none"> › <span style="color:var(--green-600);font-weight:500;cursor:pointer" onclick="resetToRegion()"></span></span>
+        <span id="bc-district" style="display:none"> › <span style="color:var(--green-600);font-weight:500;cursor:pointer" onclick="resetToDistrict()"></span></span>
+        <span id="bc-ta" style="display:none"> › <span style="color:var(--green-600);font-weight:500;cursor:pointer" onclick="resetToTA()"></span></span>
+        <span id="bc-const" style="display:none"> › <span style="color:var(--text-2);font-weight:500"></span></span>
+        <span id="bc-area" style="display:none"> › <span style="color:var(--text-2);font-weight:500"></span></span>
+        <span id="bc-village" style="display:none"> › <span style="color:var(--text-2);font-weight:500"></span></span>
+      </div>
+
+      <!-- CASCADING FILTER PANEL -->
+      <div class="card" style="padding:14px 18px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div style="font-size:12px;font-weight:600;color:var(--text)">Filter by Location</div>
+          <button class="btn" style="font-size:10px;padding:3px 10px" onclick="clearAllFilters()">✕ Clear filters</button>
+        </div>
+
+        <!-- ROW 1: Region → District -->
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px">
+          <div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px">Region</div>
+            <select class="form-input form-select" id="f-region" onchange="onRegionChange()" style="width:100%;font-size:12px">
+              <option value="">All Regions</option>
+              <option value="Northern">Northern Region</option>
+              <option value="Central">Central Region</option>
+              <option value="Southern">Southern Region</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px">District</div>
+            <select class="form-input form-select" id="f-district" onchange="onDistrictChange()" style="width:100%;font-size:12px" disabled>
+              <option value="">All Districts</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px">Traditional Authority (TA)</div>
+            <select class="form-input form-select" id="f-ta" onchange="onTAChange()" style="width:100%;font-size:12px" disabled>
+              <option value="">All TAs</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ROW 2: Constituency → Area → Village -->
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px">
+          <div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px">Constituency</div>
+            <select class="form-input form-select" id="f-constituency" onchange="onConstituencyChange()" style="width:100%;font-size:12px" disabled>
+              <option value="">All Constituencies</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px">Area / GVH</div>
+            <select class="form-input form-select" id="f-area" onchange="onAreaChange()" style="width:100%;font-size:12px" disabled>
+              <option value="">All Areas</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px">Village</div>
+            <select class="form-input form-select" id="f-village" onchange="onVillageChange()" style="width:100%;font-size:12px" disabled>
+              <option value="">All Villages</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ROW 3: Search + Status + Gender -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px">
+          <input class="search-input" id="f-search" type="text" placeholder="Search name, Farmer ID or NID…" style="flex:1;min-width:200px" oninput="applyFilters()">
+          <select class="form-input form-select" id="f-status" onchange="applyFilters()" style="width:130px;font-size:12px">
+            <option value="">All Status</option>
+            <option value="Verified">Verified</option>
+            <option value="Pending">Pending</option>
+            <option value="Flagged">Flagged</option>
+          </select>
+          <select class="form-input form-select" id="f-gender" onchange="applyFilters()" style="width:110px;font-size:12px">
+            <option value="">All Genders</option>
+            <option value="F">Female</option>
+            <option value="M">Male</option>
+          </select>
+          <button class="btn primary" onclick="applyFilters()">Apply Filters</button>
+          <button class="btn" onclick="showToast('Exporting filtered results…')">↓ Export</button>
+        </div>
+      </div>
+
+      <!-- RESULTS TABLE -->
+      <div class="card">
+        <div id="reg-location-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text)" id="reg-view-title">All Farmers — National View</div>
+            <div style="font-size:11px;color:var(--text-3);margin-top:2px" id="reg-view-sub">Showing all 20 sample records · 847,302 total in database</div>
+          </div>
+          <div style="display:flex;gap:6px" id="drill-hint" style="display:none">
+            <span style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px">
+              <span style="background:var(--green-50);color:var(--green-600);padding:2px 7px;border-radius:10px;font-size:10px;font-weight:500">Tip: Use filters above to drill down to Village level</span>
+            </span>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="tbl" id="reg-table">
+            <thead><tr>
+              <th>Farmer ID</th><th>Full Name</th><th>NID</th>
+              <th id="th-region" style="display:none">Region</th>
+              <th>District</th><th>TA</th><th>Constituency</th><th>Area/GVH</th><th>Village</th>
+              <th>Farm (ha)</th><th>Gender</th><th>Coupon</th><th>Status</th><th></th>
+            </tr></thead>
+            <tbody id="reg-tbody"></tbody>
+          </table>
+        </div>
+        <div id="reg-empty" style="display:none;text-align:center;padding:32px;color:var(--text-3)">
+          <div style="font-size:24px;margin-bottom:8px">🔍</div>
+          <div style="font-size:13px;font-weight:500">No farmers match the selected filters</div>
+          <div style="font-size:11px;margin-top:4px">Try broadening your location selection or clearing filters</div>
+        </div>
+        <div id="reg-pagination" style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--text-3)" id="reg-page-info">Showing 1–20 of 20 results</div>
+          <div style="display:flex;gap:4px">
+            <button class="btn" style="font-size:11px;padding:4px 10px" disabled>← Prev</button>
+            <button class="btn" style="font-size:11px;padding:4px 10px;background:var(--green-50);color:var(--green-600);border-color:var(--green-200)">1</button>
+            <button class="btn" style="font-size:11px;padding:4px 10px" onclick="showToast('Loading page 2…')">2</button>
+            <button class="btn" style="font-size:11px;padding:4px 10px" onclick="showToast('Loading page 3…')">3</button>
+            <button class="btn" style="font-size:11px;padding:4px 10px" onclick="showToast('Next page…')">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ REGISTER FARMER ═══ -->
+    <div id="page-register" class="page">
+      <div class="two-col" style="align-items:start">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">Personal Information</div></div>
+            <div class="form-grid">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">First Name *</label><input class="form-input" type="text" placeholder="e.g. Agnes"></div>
+                <div class="form-group"><label class="form-label">Surname *</label><input class="form-input" type="text" placeholder="e.g. Phiri"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">National ID (NID) *</label><input class="form-input" type="text" placeholder="8-digit NID number"></div>
+                <div class="form-group"><label class="form-label">Date of Birth</label><input class="form-input" type="date"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Gender</label><select class="form-input form-select"><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+                <div class="form-group"><label class="form-label">Phone (for SMS)</label><input class="form-input" type="tel" placeholder="+265 9XX XXX XXX"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">Farm Location</div></div>
+            <div class="form-grid">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">District *</label><select class="form-input form-select"><option>Select district…</option><option>Blantyre</option><option>Dedza</option><option>Kasungu</option><option>Lilongwe</option><option>Mangochi</option><option>Mzuzu</option><option>Salima</option><option>Zomba</option></select></div>
+                <div class="form-group"><label class="form-label">Traditional Authority</label><input class="form-input" type="text" placeholder="TA name"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Village</label><input class="form-input" type="text" placeholder="Village name"></div>
+                <div class="form-group"><label class="form-label">Farm Size (hectares) *</label><input class="form-input" type="number" placeholder="e.g. 1.5" step="0.1"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">GPS Latitude</label><input class="form-input" type="text" placeholder="-14.1234" id="gps-lat"></div>
+                <div class="form-group"><label class="form-label">GPS Longitude</label><input class="form-input" type="text" placeholder="34.5678" id="gps-lng"></div>
+              </div>
+              <button class="btn" style="width:fit-content" onclick="captureGPS()">📍 Capture GPS Location</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">Biometric Verification</div></div>
+            <div style="background:var(--gray-50);border-radius:var(--r);padding:20px;text-align:center;border:2px dashed var(--border-strong)">
+              <div style="font-size:32px;margin-bottom:8px">🖐</div>
+              <div style="font-size:12px;font-weight:500;color:var(--text)">Fingerprint Capture</div>
+              <div style="font-size:11px;color:var(--text-3);margin-top:4px">Connect biometric device to capture</div>
+              <button class="btn primary" style="margin-top:12px" onclick="showToast('Biometric device scanning…')">Scan Fingerprint</button>
+            </div>
+            <div style="margin-top:12px">
+              <div class="form-group"><label class="form-label">Photo ID Upload</label><input class="form-input" type="file" accept="image/*" style="padding:6px"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">Subsidy Entitlement</div></div>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label">Programme Year</label><select class="form-input form-select"><option>2024/25</option><option>2025/26</option></select></div>
+              <div class="form-group"><label class="form-label">Input Package</label><select class="form-input form-select"><option>Standard (1 bag urea + seeds)</option><option>Small Farm (0.5 bag + seeds)</option><option>Large Farm (2 bags + seeds)</option></select></div>
+              <div class="form-group"><label class="form-label">Agro-Dealer Assignment</label><select class="form-input form-select"><option>Auto-assign (nearest)</option><option>LW-0012 – Lilongwe Central</option><option>ZO-0034 – Zomba Market</option><option>MZ-0044 – Mzuzu Town</option></select></div>
+            </div>
+            <div class="form-submit">
+              <button class="btn">Clear Form</button>
+              <button class="btn primary" onclick="registerFarmer()">Register & Generate Coupon →</button>
+            </div>
+          </div>
+          <div class="card" id="reg-success" style="display:none;border-color:var(--green-200)">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+              <div style="width:32px;height:32px;background:var(--green-50);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px">✓</div>
+              <div><div class="card-title" style="color:var(--green-600)">Registration Successful</div><div style="font-size:11px;color:var(--text-3)">Farmer ID: FT-204813 · Coupon: FT-C10041</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--text-2)">SMS sent to +265 999 XXX XXX with QR coupon details. Farmer can collect inputs from assigned agro-dealer.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ QR COUPONS ═══ -->
+    <div id="page-coupons" class="page">
+      <div class="metrics-row">
+        <div class="metric green"><div class="metric-lbl">Total Issued</div><div class="metric-val">847,302</div><div class="metric-sub up">All registered farmers</div></div>
+        <div class="metric teal"><div class="metric-lbl">Redeemed</div><div class="metric-val">614,881</div><div class="metric-sub up">72.6% redemption</div></div>
+        <div class="metric amber"><div class="metric-lbl">Pending</div><div class="metric-val">196,820</div><div class="metric-sub warn">Expires Apr 30, 2025</div></div>
+        <div class="metric coral"><div class="metric-lbl">Blocked / Expired</div><div class="metric-val">35,601</div><div class="metric-sub down">4.2% of total issued</div></div>
+      </div>
+      <div class="two-col">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="coupon-card">
+            <div style="font-size:10px;opacity:.6;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">Sample QR Coupon</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div style="font-size:20px;font-weight:600;letter-spacing:-.5px">FT-C9821</div>
+                <div style="font-size:11px;opacity:.7;margin-top:2px">Agnes Phiri · FT-204812</div>
+                <div style="margin-top:12px;font-size:11px;opacity:.8">
+                  <div>📦 1× Urea (50kg bag)</div>
+                  <div>🌾 1× Maize seed pack</div>
+                </div>
+                <div style="margin-top:10px;font-size:10px;opacity:.6">Zomba District · Expires 30 Apr 2025</div>
+                <div style="margin-top:10px;display:inline-flex;padding:3px 10px;background:rgba(255,255,255,.15);border-radius:20px;font-size:10px;font-weight:600">ACTIVE</div>
+              </div>
+              <div style="background:white;border-radius:8px;padding:8px">
+                <div style="display:grid;grid-template-columns:repeat(6,8px);gap:2px;width:60px">
+                  <div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div>
+                  <div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div>
+                  <div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:transparent"></div>
+                  <div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div>
+                  <div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div>
+                  <div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div><div style="width:8px;height:8px;background:#333;border-radius:1px"></div><div style="width:8px;height:8px;background:transparent"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">Verify Coupon</div></div>
+            <div class="form-group" style="margin-bottom:10px"><label class="form-label">Enter Coupon ID or scan QR</label><input class="form-input" type="text" placeholder="FT-C…" id="coupon-verify-input"></div>
+            <button class="btn primary" onclick="verifyCoupon()">Verify Coupon</button>
+            <div id="verify-result" style="display:none;margin-top:12px;padding:10px;background:var(--green-50);border-radius:var(--r);font-size:12px;color:var(--green-600)">✓ Coupon FT-C9821 is valid. Assigned to Agnes Phiri, Zomba District. Not yet redeemed.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Recent Coupon Activity</div></div>
+          <table class="tbl">
+            <thead><tr><th>Coupon ID</th><th>Farmer</th><th>District</th><th>Dealer</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">FT-C9821</td><td>Agnes Phiri</td><td>Zomba</td><td>ZO-0034</td><td><span class="badge green">Redeemed</span></td><td style="font-size:11px">14 Mar</td></tr>
+              <tr><td class="mono">FT-C9812</td><td>James Nkosi</td><td>Mzuzu</td><td>—</td><td><span class="badge red">Blocked</span></td><td style="font-size:11px">14 Mar</td></tr>
+              <tr><td class="mono">FT-C9800</td><td>Edna Kalua</td><td>Lilongwe</td><td>LW-0012</td><td><span class="badge green">Redeemed</span></td><td style="font-size:11px">13 Mar</td></tr>
+              <tr><td class="mono">FT-C9789</td><td>Frank Mvula</td><td>Kasungu</td><td>—</td><td><span class="badge amber">Pending</span></td><td style="font-size:11px">13 Mar</td></tr>
+              <tr><td class="mono">FT-C9774</td><td>Stella Banda</td><td>Salima</td><td>SA-0021</td><td><span class="badge green">Redeemed</span></td><td style="font-size:11px">12 Mar</td></tr>
+              <tr><td class="mono">FT-C9768</td><td>Charles Mhango</td><td>Dedza</td><td>DE-0009</td><td><span class="badge green">Redeemed</span></td><td style="font-size:11px">12 Mar</td></tr>
+              <tr><td class="mono">FT-C9741</td><td>Ruth Phoya</td><td>Blantyre</td><td>BL-0018</td><td><span class="badge green">Redeemed</span></td><td style="font-size:11px">11 Mar</td></tr>
+              <tr><td class="mono">FT-C9720</td><td>Isaac Kumwenda</td><td>Mangochi</td><td>—</td><td><span class="badge amber">Pending</span></td><td style="font-size:11px">10 Mar</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ DISTRIBUTION / INPUT TRACKING ═══ -->
+    <div id="page-distribution" class="page">
+      <div class="metrics-row">
+        <div class="metric green"><div class="metric-lbl">Urea Distributed</div><div class="metric-val">123,440 t</div><div class="metric-sub warn">68% of target</div></div>
+        <div class="metric teal"><div class="metric-lbl">Maize Seed Packs</div><div class="metric-val">688,500</div><div class="metric-sub up">81% of target</div></div>
+        <div class="metric amber"><div class="metric-lbl">CAN Fertilizer</div><div class="metric-val">39,600 t</div><div class="metric-sub warn">44% of target</div></div>
+        <div class="metric coral"><div class="metric-lbl">Distribution Points</div><div class="metric-val">1,284</div><div class="metric-sub up">Across 28 districts</div></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">Distribution Records</div><button class="tb-btn primary" onclick="showToast('Exporting distribution report…')">↓ Export CSV</button></div>
+        <table class="tbl">
+          <thead><tr><th>Txn ID</th><th>Farmer ID</th><th>Farmer Name</th><th>Input Type</th><th>Qty</th><th>Dealer</th><th>District</th><th>GPS</th><th>Date & Time</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">TXN-88210</td><td class="mono">FT-204812</td><td>Agnes Phiri</td><td>Urea 50kg</td><td>1 bag</td><td>ZO-0034</td><td>Zomba</td><td class="mono" style="font-size:9px">-15.38,35.33</td><td style="font-size:10px">14 Mar 10:22</td><td><span class="badge green">Complete</span></td></tr>
+            <tr><td class="mono">TXN-88209</td><td class="mono">FT-204812</td><td>Agnes Phiri</td><td>Maize Seed</td><td>5 kg</td><td>ZO-0034</td><td>Zomba</td><td class="mono" style="font-size:9px">-15.38,35.33</td><td style="font-size:10px">14 Mar 10:22</td><td><span class="badge green">Complete</span></td></tr>
+            <tr><td class="mono">TXN-88190</td><td class="mono">FT-204799</td><td>John Banda</td><td>Urea 50kg</td><td>2 bags</td><td>LW-0012</td><td>Lilongwe</td><td class="mono" style="font-size:9px">-13.97,33.77</td><td style="font-size:10px">13 Mar 14:05</td><td><span class="badge green">Complete</span></td></tr>
+            <tr><td class="mono">TXN-88172</td><td class="mono">FT-204731</td><td>Peter Chirwa</td><td>Urea 50kg</td><td>1 bag</td><td>KS-0055</td><td>Kasungu</td><td class="mono" style="font-size:9px">—</td><td style="font-size:10px">13 Mar 09:14</td><td><span class="badge red">Blocked</span></td></tr>
+            <tr><td class="mono">TXN-88155</td><td class="mono">FT-204720</td><td>Grace Mbewe</td><td>CAN 50kg</td><td>1 bag</td><td>SA-0021</td><td>Salima</td><td class="mono" style="font-size:9px">-13.78,34.46</td><td style="font-size:10px">12 Mar 16:40</td><td><span class="badge green">Complete</span></td></tr>
+            <tr><td class="mono">TXN-88140</td><td class="mono">FT-204715</td><td>Samuel Gondwe</td><td>Urea 50kg</td><td>2 bags</td><td>DE-0009</td><td>Dedza</td><td class="mono" style="font-size:9px">-14.37,34.34</td><td style="font-size:10px">12 Mar 11:18</td><td><span class="badge green">Complete</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ AGRO-DEALERS ═══ -->
+    <div id="page-dealers" class="page">
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-lbl">Total Agro-Dealers</div><div class="stat-val">1,284</div></div>
+        <div class="stat-box"><div class="stat-lbl">Active Today</div><div class="stat-val" style="color:var(--green-600)">847</div></div>
+        <div class="stat-box"><div class="stat-lbl">Under Review</div><div class="stat-val" style="color:var(--amber-600)">12</div></div>
+        <div class="stat-box"><div class="stat-lbl">Suspended</div><div class="stat-val" style="color:var(--coral-600)">3</div></div>
+      </div>
+      <div class="three-col">
+        <div class="dealer-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div><div class="dealer-name">Lilongwe Central Agro</div><div class="dealer-id">LW-0012 · Lilongwe</div></div>
+            <span class="badge green">Active</span>
+          </div>
+          <div class="dealer-stats">
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Coupons scanned</div><div class="dealer-stat-val">14,820</div></div>
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Bags distributed</div><div class="dealer-stat-val">12,400</div></div>
+          </div>
+          <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px"><span style="color:var(--text-3)">Stock remaining</span><span>78%</span></div><div class="prog-track"><div class="prog-fill" style="width:78%;background:var(--green-400)"></div></div></div>
+        </div>
+        <div class="dealer-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div><div class="dealer-name">Zomba Market Inputs</div><div class="dealer-id">ZO-0034 · Zomba</div></div>
+            <span class="badge green">Active</span>
+          </div>
+          <div class="dealer-stats">
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Coupons scanned</div><div class="dealer-stat-val">9,340</div></div>
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Bags distributed</div><div class="dealer-stat-val">8,800</div></div>
+          </div>
+          <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px"><span style="color:var(--text-3)">Stock remaining</span><span>62%</span></div><div class="prog-track"><div class="prog-fill" style="width:62%;background:var(--green-200)"></div></div></div>
+        </div>
+        <div class="dealer-card" style="border-color:var(--coral-400)">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div><div class="dealer-name">Mzuzu Town Agro</div><div class="dealer-id">MZ-0044 · Mzuzu</div></div>
+            <span class="badge red">Flagged</span>
+          </div>
+          <div class="dealer-stats">
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Coupons scanned</div><div class="dealer-stat-val">2,180</div></div>
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Claimed bags</div><div class="dealer-stat-val" style="color:var(--coral-600)">7,400</div></div>
+          </div>
+          <div style="margin-top:10px;font-size:11px;color:var(--coral-600);background:var(--coral-50);padding:8px;border-radius:var(--r)">⚠ Overclaiming: 340% above quota. Investigation pending.</div>
+        </div>
+        <div class="dealer-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div><div class="dealer-name">Salima Lake Agro</div><div class="dealer-id">SA-0021 · Salima</div></div>
+            <span class="badge green">Active</span>
+          </div>
+          <div class="dealer-stats">
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Coupons scanned</div><div class="dealer-stat-val">6,620</div></div>
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Bags distributed</div><div class="dealer-stat-val">6,100</div></div>
+          </div>
+          <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px"><span style="color:var(--text-3)">Stock remaining</span><span>44%</span></div><div class="prog-track"><div class="prog-fill" style="width:44%;background:var(--amber-400)"></div></div></div>
+        </div>
+        <div class="dealer-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div><div class="dealer-name">Kasungu North Agro</div><div class="dealer-id">KS-0055 · Kasungu</div></div>
+            <span class="badge amber">Under Review</span>
+          </div>
+          <div class="dealer-stats">
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Coupons scanned</div><div class="dealer-stat-val">880</div></div>
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Bags distributed</div><div class="dealer-stat-val">820</div></div>
+          </div>
+          <div style="margin-top:10px;font-size:11px;color:var(--amber-600);background:var(--amber-50);padding:8px;border-radius:var(--r)">Low activity rate for district quota. Compliance check scheduled.</div>
+        </div>
+        <div class="dealer-card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div><div class="dealer-name">Dedza District Inputs</div><div class="dealer-id">DE-0009 · Dedza</div></div>
+            <span class="badge green">Active</span>
+          </div>
+          <div class="dealer-stats">
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Coupons scanned</div><div class="dealer-stat-val">5,110</div></div>
+            <div class="dealer-stat"><div class="dealer-stat-lbl">Bags distributed</div><div class="dealer-stat-val">4,900</div></div>
+          </div>
+          <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px"><span style="color:var(--text-3)">Stock remaining</span><span>55%</span></div><div class="prog-track"><div class="prog-fill" style="width:55%;background:var(--amber-400)"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STOCK LEVELS ═══ -->
+    <div id="page-stock" class="page">
+      <div class="metrics-row">
+        <div class="metric green"><div class="metric-lbl">Urea Remaining</div><div class="metric-val">58,060 t</div><div class="metric-sub warn">32% of total stock</div></div>
+        <div class="metric teal"><div class="metric-lbl">Maize Seed Left</div><div class="metric-val">161,500</div><div class="metric-sub up">19% remaining</div></div>
+        <div class="metric amber"><div class="metric-lbl">CAN Remaining</div><div class="metric-val">50,400 t</div><div class="metric-sub warn">56% remaining</div></div>
+        <div class="metric coral"><div class="metric-lbl">Low Stock Alerts</div><div class="metric-val">4</div><div class="metric-sub down">Districts below 20%</div></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">National Warehouse Stock Status</div></div>
+        <table class="tbl">
+          <thead><tr><th>District</th><th>Urea (bags)</th><th>Urea %</th><th>CAN (bags)</th><th>CAN %</th><th>Maize Seed</th><th>Seed %</th><th>Alert</th></tr></thead>
+          <tbody>
+            <tr><td>Lilongwe</td><td>12,400</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:38%;background:var(--amber-400)"></div></div>38%</div></td><td>8,200</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:55%;background:var(--green-200)"></div></div>55%</div></td><td>28,400</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:22%;background:var(--amber-400)"></div></div>22%</div></td><td><span class="badge amber">Low Seed</span></td></tr>
+            <tr><td>Blantyre</td><td>9,100</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:44%;background:var(--amber-400)"></div></div>44%</div></td><td>5,800</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:62%;background:var(--green-200)"></div></div>62%</div></td><td>18,200</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:30%;background:var(--green-200)"></div></div>30%</div></td><td><span class="badge gray">OK</span></td></tr>
+            <tr><td>Kasungu</td><td>2,100</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:14%;background:var(--coral-400)"></div></div>14%</div></td><td>1,400</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:18%;background:var(--coral-400)"></div></div>18%</div></td><td>7,200</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:12%;background:var(--coral-400)"></div></div>12%</div></td><td><span class="badge red">Critical</span></td></tr>
+            <tr><td>Mzuzu</td><td>4,800</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:29%;background:var(--amber-400)"></div></div>29%</div></td><td>3,200</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:35%;background:var(--green-200)"></div></div>35%</div></td><td>10,600</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:18%;background:var(--coral-400)"></div></div>18%</div></td><td><span class="badge red">Low Seed</span></td></tr>
+            <tr><td>Zomba</td><td>6,200</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:52%;background:var(--green-200)"></div></div>52%</div></td><td>4,100</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:60%;background:var(--green-200)"></div></div>60%</div></td><td>14,400</td><td><div style="display:flex;align-items:center;gap:5px"><div class="prog-track" style="width:50px"><div class="prog-fill" style="width:28%;background:var(--amber-400)"></div></div>28%</div></td><td><span class="badge gray">OK</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ FRAUD ALERTS ═══ -->
+    <div id="page-fraud" class="page">
+      <div class="metrics-row">
+        <div class="metric coral"><div class="metric-lbl">Total Flags (Season)</div><div class="metric-val">38</div><div class="metric-sub down">↑ 6 this week</div></div>
+        <div class="metric coral"><div class="metric-lbl">Unresolved</div><div class="metric-val">3</div><div class="metric-sub down">Requires action</div></div>
+        <div class="metric amber"><div class="metric-lbl">Under Investigation</div><div class="metric-val">8</div><div class="metric-sub warn">In progress</div></div>
+        <div class="metric green"><div class="metric-lbl">Resolved</div><div class="metric-val">27</div><div class="metric-sub up">71% resolution rate</div></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">Active Fraud Alerts</div></div>
+        <div class="fraud-item">
+          <div class="fraud-icon-box" style="background:var(--coral-50);font-size:18px">⚠️</div>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div class="fraud-title">Duplicate National ID — Triple Registration</div>
+              <span class="badge red">High Priority · Unresolved</span>
+            </div>
+            <div class="fraud-desc" style="margin-top:4px">National ID <span class="mono">49201822</span> used to register 3 separate farmers in Kasungu District. Farmers: FT-204731, FT-204688, FT-204601. All 3 coupons auto-blocked pending investigation.</div>
+            <div class="fraud-meta">Detected: Today 09:14 by automated NID deduplication engine · Kasungu District</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn primary" onclick="showToast('Investigation opened for duplicate NID case')">Open Investigation</button>
+              <button class="btn" onclick="showToast('Case assigned to District Agriculture Office, Kasungu')">Assign to DAO</button>
+              <button class="btn danger" onclick="showToast('All linked coupons permanently revoked')">Revoke All Coupons</button>
+            </div>
+          </div>
+        </div>
+        <div class="fraud-item">
+          <div class="fraud-icon-box" style="background:var(--amber-50);font-size:18px">📍</div>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div class="fraud-title">Out-of-Zone QR Scan Attempt</div>
+              <span class="badge red">High Priority · Unresolved</span>
+            </div>
+            <div class="fraud-desc" style="margin-top:4px">Coupon <span class="mono">FT-C9812</span> assigned to James Nkosi (farm GPS: -11.46, 34.02) was scanned at dealer MZ-0088 located 140km from registered farm coordinates. Scan automatically blocked.</div>
+            <div class="fraud-meta">Detected: Today 07:52 · GPS mismatch threshold exceeded (>50km) · Mzuzu</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn primary" onclick="showToast('Out-of-zone case escalated to supervisor')">Escalate</button>
+              <button class="btn" onclick="showToast('Farmer contacted via SMS for verification')">Contact Farmer</button>
+            </div>
+          </div>
+        </div>
+        <div class="fraud-item">
+          <div class="fraud-icon-box" style="background:var(--amber-50);font-size:18px">🏪</div>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div class="fraud-title">Agro-Dealer Stock Overclaiming</div>
+              <span class="badge amber">Medium · Under Investigation</span>
+            </div>
+            <div class="fraud-desc" style="margin-top:4px">Dealer MZ-0044 (Mzuzu Town Agro) submitted stock replenishment claim of 7,400 bags against only 2,180 verified QR scans. Discrepancy of 5,220 bags (340% overclaim). Dealer account suspended pending audit.</div>
+            <div class="fraud-meta">Detected: Yesterday 18:30 · Automated stock reconciliation · Mzuzu</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" onclick="showToast('Full audit scheduled for MZ-0044')">Schedule Audit</button>
+              <button class="btn danger" onclick="showToast('Dealer MZ-0044 suspended')">Suspend Dealer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">Resolved Cases (Recent)</div></div>
+        <table class="tbl">
+          <thead><tr><th>Case ID</th><th>Type</th><th>District</th><th>Resolution</th><th>Date Closed</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">FR-0035</td><td>Duplicate registration</td><td>Blantyre</td><td>Invalid registrations removed, farmer warned</td><td style="font-size:11px">10 Mar</td></tr>
+            <tr><td class="mono">FR-0031</td><td>Expired coupon use attempt</td><td>Salima</td><td>Coupon blocked, new coupon reissued</td><td style="font-size:11px">8 Mar</td></tr>
+            <tr><td class="mono">FR-0028</td><td>Fake NID submitted</td><td>Dedza</td><td>Referred to Malawi Police Service</td><td style="font-size:11px">5 Mar</td></tr>
+            <tr><td class="mono">FR-0024</td><td>Dealer stock manipulation</td><td>Mangochi</td><td>Dealer licence revoked, repayment ordered</td><td style="font-size:11px">1 Mar</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ AUDIT LOG ═══ -->
+    <div id="page-audit" class="page">
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">System Audit Log</div><button class="tb-btn primary" onclick="showToast('Audit log exported')">↓ Export</button></div>
+        <table class="tbl">
+          <thead><tr><th>Timestamp</th><th>User</th><th>Role</th><th>Action</th><th>Record</th><th>IP Address</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td style="font-size:10px">2025-03-15 10:42:11</td><td>J. Mwale</td><td><span class="badge gray">Admin</span></td><td>Viewed fraud alert</td><td class="mono">FR-0038</td><td class="mono" style="font-size:9px">196.10.44.22</td><td><span class="badge green">OK</span></td></tr>
+            <tr><td style="font-size:10px">2025-03-15 09:58:34</td><td>A. Banda</td><td><span class="badge blue">DAO</span></td><td>Registered farmer</td><td class="mono">FT-204812</td><td class="mono" style="font-size:9px">196.10.55.88</td><td><span class="badge green">OK</span></td></tr>
+            <tr><td style="font-size:10px">2025-03-15 09:14:07</td><td>System</td><td><span class="badge amber">Auto</span></td><td>Fraud flag raised</td><td class="mono">FR-0038</td><td class="mono" style="font-size:9px">Internal</td><td><span class="badge amber">Alert</span></td></tr>
+            <tr><td style="font-size:10px">2025-03-15 09:12:44</td><td>K. Msukwa</td><td><span class="badge blue">DAO</span></td><td>Coupon issued</td><td class="mono">FT-C10041</td><td class="mono" style="font-size:9px">41.78.120.9</td><td><span class="badge green">OK</span></td></tr>
+            <tr><td style="font-size:10px">2025-03-15 08:30:55</td><td>Dealer LW-0012</td><td><span class="badge gray">Dealer</span></td><td>QR scan</td><td class="mono">FT-C9800</td><td class="mono" style="font-size:9px">Mobile App</td><td><span class="badge green">OK</span></td></tr>
+            <tr><td style="font-size:10px">2025-03-15 07:52:03</td><td>Dealer MZ-0088</td><td><span class="badge gray">Dealer</span></td><td>QR scan blocked</td><td class="mono">FT-C9812</td><td class="mono" style="font-size:9px">Mobile App</td><td><span class="badge red">Blocked</span></td></tr>
+            <tr><td style="font-size:10px">2025-03-14 17:44:20</td><td>J. Mwale</td><td><span class="badge amber">Admin</span></td><td>Exported report</td><td class="mono">RPT-0044</td><td class="mono" style="font-size:9px">196.10.44.22</td><td><span class="badge green">OK</span></td></tr>
+            <tr><td style="font-size:10px">2025-03-14 16:10:08</td><td>System</td><td><span class="badge amber">Auto</span></td><td>SMS batch sent</td><td>614,881 farmers</td><td class="mono" style="font-size:9px">Internal</td><td><span class="badge green">OK</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ REPORTS ═══ -->
+    <div id="page-reports" class="page">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Generate Report</div></div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Report Type</label>
+              <select class="form-input form-select">
+                <option>National Distribution Summary</option>
+                <option>District Performance Report</option>
+                <option>Farmer Beneficiary List</option>
+                <option>Fraud & Compliance Report</option>
+                <option>Agro-Dealer Activity Report</option>
+                <option>Stock Reconciliation Report</option>
+                <option>Gender & Inclusion Report</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">From Date</label><input class="form-input" type="date" value="2025-01-01"></div>
+              <div class="form-group"><label class="form-label">To Date</label><input class="form-input" type="date" value="2025-03-15"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Filter by District</label>
+              <select class="form-input form-select"><option>All Districts (National)</option><option>Lilongwe</option><option>Blantyre</option><option>Zomba</option><option>Mzuzu</option><option>Kasungu</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">Format</label>
+              <select class="form-input form-select"><option>PDF Report</option><option>Excel Spreadsheet</option><option>CSV Data Export</option></select>
+            </div>
+            <div class="form-submit" style="border:none;padding:0">
+              <button class="btn primary" onclick="showToast('Report is being generated… You will receive it by email.')">Generate Report</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Recent Reports</div></div>
+          <table class="tbl">
+            <thead><tr><th>Report</th><th>Generated</th><th>By</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>National Distribution Summary</td><td style="font-size:11px">14 Mar 2025</td><td>J. Mwale</td><td><button class="btn" style="font-size:10px;padding:3px 8px" onclick="showToast('Downloading PDF…')">↓ PDF</button></td></tr>
+              <tr><td>Fraud & Compliance Report</td><td style="font-size:11px">10 Mar 2025</td><td>J. Mwale</td><td><button class="btn" style="font-size:10px;padding:3px 8px" onclick="showToast('Downloading PDF…')">↓ PDF</button></td></tr>
+              <tr><td>Lilongwe District Report</td><td style="font-size:11px">7 Mar 2025</td><td>A. Banda</td><td><button class="btn" style="font-size:10px;padding:3px 8px" onclick="showToast('Downloading Excel…')">↓ XLS</button></td></tr>
+              <tr><td>Gender & Inclusion Report</td><td style="font-size:11px">28 Feb 2025</td><td>J. Mwale</td><td><button class="btn" style="font-size:10px;padding:3px 8px" onclick="showToast('Downloading PDF…')">↓ PDF</button></td></tr>
+              <tr><td>Farmer Beneficiary List</td><td style="font-size:11px">15 Feb 2025</td><td>System</td><td><button class="btn" style="font-size:10px;padding:3px 8px" onclick="showToast('Downloading CSV…')">↓ CSV</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ DISTRICTS ═══ -->
+    <div id="page-districts" class="page">
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">All Districts — Programme Overview</div></div>
+        <table class="tbl">
+          <thead><tr><th>District</th><th>Region</th><th>Farmers</th><th>Dealers</th><th>Coupons Issued</th><th>Redeemed</th><th>Rate</th><th>Urea Target</th><th>Urea Delivered</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Lilongwe</b></td><td>Central</td><td>182,400</td><td>224</td><td>182,400</td><td>167,808</td><td><span class="badge green">92%</span></td><td>30,000 t</td><td>27,600 t</td><td><span class="badge green">On track</span></td></tr>
+            <tr><td><b>Blantyre</b></td><td>Southern</td><td>124,000</td><td>162</td><td>124,000</td><td>104,160</td><td><span class="badge green">84%</span></td><td>22,000 t</td><td>18,480 t</td><td><span class="badge green">On track</span></td></tr>
+            <tr><td><b>Zomba</b></td><td>Southern</td><td>98,200</td><td>118</td><td>98,200</td><td>75,614</td><td><span class="badge green">77%</span></td><td>18,000 t</td><td>13,860 t</td><td><span class="badge green">On track</span></td></tr>
+            <tr><td><b>Dedza</b></td><td>Central</td><td>82,400</td><td>98</td><td>82,400</td><td>57,680</td><td><span class="badge green">70%</span></td><td>15,000 t</td><td>10,500 t</td><td><span class="badge green">On track</span></td></tr>
+            <tr><td><b>Salima</b></td><td>Central</td><td>68,800</td><td>84</td><td>68,800</td><td>37,840</td><td><span class="badge amber">55%</span></td><td>12,500 t</td><td>6,875 t</td><td><span class="badge amber">Delayed</span></td></tr>
+            <tr><td><b>Mangochi</b></td><td>Southern</td><td>72,200</td><td>90</td><td>72,200</td><td>39,710</td><td><span class="badge amber">55%</span></td><td>13,000 t</td><td>7,150 t</td><td><span class="badge amber">Delayed</span></td></tr>
+            <tr><td><b>Mzuzu</b></td><td>Northern</td><td>87,400</td><td>102</td><td>87,400</td><td>53,314</td><td><span class="badge amber">61%</span></td><td>16,000 t</td><td>9,760 t</td><td><span class="badge amber">Delayed</span></td></tr>
+            <tr><td style="color:var(--coral-600)"><b>Kasungu</b></td><td>Central</td><td>76,800</td><td>94</td><td>76,800</td><td>33,024</td><td><span class="badge red">43%</span></td><td>14,000 t</td><td>6,020 t</td><td><span class="badge red">Critical</span></td></tr>
+            <tr><td><b>Ntcheu</b></td><td>Central</td><td>55,102</td><td>68</td><td>55,102</td><td>36,367</td><td><span class="badge green">66%</span></td><td>10,000 t</td><td>6,600 t</td><td><span class="badge green">On track</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ SETTINGS ═══ -->
+    <div id="page-settings" class="page">
+      <div class="two-col">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">Programme Configuration</div></div>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label">Programme Name</label><input class="form-input" value="Affordable Inputs Programme 2024/25" type="text"></div>
+              <div class="form-group"><label class="form-label">Season</label><input class="form-input" value="2024/25 Planting Season" type="text"></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Season Start</label><input class="form-input" type="date" value="2024-10-01"></div>
+                <div class="form-group"><label class="form-label">Coupon Expiry</label><input class="form-input" type="date" value="2025-04-30"></div>
+              </div>
+              <div class="form-group"><label class="form-label">GPS Zone Tolerance (km)</label><input class="form-input" type="number" value="50"></div>
+              <div class="form-group"><label class="form-label">Max Bags per Farmer</label><input class="form-input" type="number" value="2"></div>
+              <div class="form-submit" style="border:none;padding:0"><button class="btn primary" onclick="showToast('Settings saved successfully')">Save Settings</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">SMS Notifications</div></div>
+            <div class="form-grid">
+              <div class="form-group" style="flex-direction:row;align-items:center;justify-content:space-between">
+                <label class="form-label">Coupon issuance SMS</label>
+                <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--green-600)">
+              </div>
+              <div class="form-group" style="flex-direction:row;align-items:center;justify-content:space-between">
+                <label class="form-label">Collection reminder (7 days before expiry)</label>
+                <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--green-600)">
+              </div>
+              <div class="form-group" style="flex-direction:row;align-items:center;justify-content:space-between">
+                <label class="form-label">Fraud alert notifications to admins</label>
+                <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--green-600)">
+              </div>
+              <div class="form-group" style="flex-direction:row;align-items:center;justify-content:space-between">
+                <label class="form-label">Redemption confirmation SMS</label>
+                <input type="checkbox" style="width:16px;height:16px;accent-color:var(--green-600)">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">User Management</div></div>
+            <table class="tbl">
+              <thead><tr><th>Name</th><th>Role</th><th>District</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>James Mwale</td><td><span class="badge amber">National Admin</span></td><td>All</td><td><span class="badge green">Active</span></td><td><button class="btn" style="font-size:10px;padding:3px 8px">Edit</button></td></tr>
+                <tr><td>Agnes Banda</td><td><span class="badge blue">DAO</span></td><td>Lilongwe</td><td><span class="badge green">Active</span></td><td><button class="btn" style="font-size:10px;padding:3px 8px">Edit</button></td></tr>
+                <tr><td>K. Msukwa</td><td><span class="badge blue">DAO</span></td><td>Zomba</td><td><span class="badge green">Active</span></td><td><button class="btn" style="font-size:10px;padding:3px 8px">Edit</button></td></tr>
+                <tr><td>P. Nkhonjera</td><td><span class="badge gray">DAO</span></td><td>Kasungu</td><td><span class="badge amber">Suspended</span></td><td><button class="btn" style="font-size:10px;padding:3px 8px">Edit</button></td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:10px"><button class="btn primary" onclick="showToast('Add user form opened')">+ Add User</button></div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">System Information</div></div>
+            <table class="tbl" style="font-size:11px">
+              <tbody>
+                <tr><td style="color:var(--text-3)">System version</td><td class="mono">FarmTrack v2.4.1</td></tr>
+                <tr><td style="color:var(--text-3)">Database records</td><td>847,302 farmers · 1.2M transactions</td></tr>
+                <tr><td style="color:var(--text-3)">Last backup</td><td>Today 02:00 AM · Encrypted</td></tr>
+                <tr><td style="color:var(--text-3)">API integrations</td><td>NRBM NID, Airtel SMS, TNM SMS, MRA</td></tr>
+                <tr><td style="color:var(--text-3)">Uptime (30d)</td><td style="color:var(--green-600)">99.8%</td></tr>
+                <tr><td style="color:var(--text-3)">Ministry</td><td>Ministry of Agriculture, Malawi</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const pageMeta = {
+  dashboard:{title:'National Overview Dashboard',sub:'FarmTrack Malawi · March 15, 2025'},
+  analytics:{title:'Analytics & Performance',sub:'Season 2024/25 data · All districts'},
+  registry:{title:'Farmer Registry',sub:'847,302 registered farmers'},
+  register:{title:'Register New Farmer',sub:'Farmer Registration · Biometric Verification'},
+  coupons:{title:'QR Coupon Management',sub:'Digital input vouchers'},
+  distribution:{title:'Input Distribution Tracking',sub:'All transactions · Season 2024/25'},
+  dealers:{title:'Agro-Dealer Network',sub:'1,284 licensed dealers across 28 districts'},
+  stock:{title:'Warehouse Stock Levels',sub:'Real-time inventory by district'},
+  fraud:{title:'Fraud & Compliance Alerts',sub:'3 active alerts · Requires attention'},
+  audit:{title:'System Audit Log',sub:'Complete activity trail'},
+  reports:{title:'Reports & Exports',sub:'Generate and download reports'},
+  districts:{title:'Districts Management',sub:'28 districts · 3 regions'},
+  settings:{title:'System Settings',sub:'Configuration & Administration'},
+};
+
+function nav(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  if (btn) btn.classList.add('active');
+  const meta = pageMeta[id] || {};
+  document.getElementById('page-title').textContent = meta.title || id;
+  document.getElementById('page-breadcrumb').textContent = meta.sub || '';
+  document.querySelector('.content').scrollTop = 0;
+}
+
+// Add data-page attrs
+document.querySelectorAll('.nav-btn').forEach((b,i) => {
+  const pages = ['dashboard','analytics','registry','register','coupons','distribution','dealers','stock','fraud','audit','reports','districts','settings'];
+  // match by onclick
+  const m = b.getAttribute('onclick') && b.getAttribute('onclick').match(/nav\('(\w+)'/);
+  if (m) b.setAttribute('data-page', m[1]);
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════════════
+// LOCATION HIERARCHY DATA
+// ═══════════════════════════════════════════════════
+const locationData = {
+  Northern: {
+    districts: {
+      Mzuzu: {
+        tas: ['TA Chikulamayembe','TA Mzikubola','TA Mwahenga','TA Katumbi'],
+        constituencies: {
+          'TA Chikulamayembe': ['Mzuzu Central','Mzuzu East'],
+          'TA Mzikubola':['Mzimba North','Mzimba South'],
+          'TA Mwahenga':['Nkhata Bay North'],
+          'TA Katumbi':['Rumphi East','Rumphi West']
+        },
+        areas: {
+          'Mzuzu Central':['GVH Mzuzu','GVH Khongoloni'],
+          'Mzuzu East':['GVH Ekwendeni','GVH Embangweni'],
+          'Mzimba North':['GVH Hora','GVH Euthini'],
+          'Mzimba South':['GVH Mtwalo','GVH Kampingo Sibande'],
+          'Nkhata Bay North':['GVH Luwinga','GVH Mbwana Nyambi'],
+          'Rumphi East':['GVH Chikulamayembe','GVH Zolozolo'],
+          'Rumphi West':['GVH Chibodya','GVH Mphompha']
+        },
+        villages: {
+          'GVH Mzuzu':['Chibavi Village','Katawa Village','Salisbury Village'],
+          'GVH Khongoloni':['Khongoloni Village','Edingeni Village'],
+          'GVH Ekwendeni':['Ekwendeni Village','Embangweni Village'],
+          'GVH Embangweni':['Kafukule Village','Chikangawa Village'],
+          'GVH Hora':['Hora Village','Eswazini Village'],
+          'GVH Euthini':['Euthini Village','Enukweni Village'],
+          'GVH Mtwalo':['Mtwalo Village','Mzimba Boma Village'],
+          'GVH Kampingo Sibande':['Kampingo Village','Sibande Village'],
+          'GVH Luwinga':['Luwinga Village','Bandawe Village'],
+          'GVH Mbwana Nyambi':['Chintheche Village','Nkhata Bay Village'],
+          'GVH Chikulamayembe':['Zolozolo Village','Bolero Village'],
+          'GVH Zolozolo':['Rumphi Boma Village','Hewe Village'],
+          'GVH Chibodya':['Chibodya Village','Mphompha Village'],
+          'GVH Mphompha':['Mphompha Village','Livingstonia Village']
+        }
+      },
+      Karonga: {
+        tas:['TA Kilupula','TA Mwabulambya','TA Kyungu'],
+        constituencies:{'TA Kilupula':['Karonga Central','Karonga North'],'TA Mwabulambya':['Karonga South'],'TA Kyungu':['Karonga East']},
+        areas:{'Karonga Central':['GVH Mwenewenya','GVH Wasambo'],'Karonga North':['GVH Mwakaboko'],'Karonga South':['GVH Ngala'],'Karonga East':['GVH Bwengu']},
+        villages:{'GVH Mwenewenya':['Karonga Town Village','Fulirwa Village'],'GVH Wasambo':['Wasambo Village','Nkhonde Village'],'GVH Mwakaboko':['Mwakaboko Village','Lufira Village'],'GVH Ngala':['Ngala Village','Songwe Village'],'GVH Bwengu':['Bwengu Village','Chilumba Village']}
+      }
+    }
+  },
+  Central: {
+    districts: {
+      Lilongwe: {
+        tas:['TA Njewa','TA Malili','TA Chimutu','TA Tsabango','TA Mazengera'],
+        constituencies:{
+          'TA Njewa':['Lilongwe City North','Lilongwe City Centre'],
+          'TA Malili':['Lilongwe City South','Lilongwe South East'],
+          'TA Chimutu':['Lilongwe North','Lilongwe West'],
+          'TA Tsabango':['Lilongwe East','Lilongwe Rural East'],
+          'TA Mazengera':['Lilongwe Rural West','Lilongwe Rural North']
+        },
+        areas:{
+          'Lilongwe City North':['GVH Njewa','GVH Mbabzi'],
+          'Lilongwe City Centre':['GVH Kauma','GVH Chipasula'],
+          'Lilongwe City South':['GVH Chinsapo','GVH Malabada'],
+          'Lilongwe South East':['GVH Madzi','GVH Mtandire'],
+          'Lilongwe North':['GVH Mchesi','GVH Chilinde'],
+          'Lilongwe West':['GVH Kawale','GVH Area 25'],
+          'Lilongwe East':['GVH Nsungwi','GVH Mpenu'],
+          'Lilongwe Rural East':['GVH Nambuma','GVH Bua'],
+          'Lilongwe Rural West':['GVH Mazengera','GVH Mpamba'],
+          'Lilongwe Rural North':['GVH Chinthu','GVH Katumbi']
+        },
+        villages:{
+          'GVH Njewa':['Njewa Village','Kasiya Village','Mitundu Village'],
+          'GVH Mbabzi':['Mbabzi Village','Lumbadzi Village'],
+          'GVH Kauma':['Kauma Village','Old Town Village'],
+          'GVH Chipasula':['Chipasula Village','Biwi Village'],
+          'GVH Chinsapo':['Chinsapo Village','Mgona Village'],
+          'GVH Malabada':['Malabada Village','Tsabango Village'],
+          'GVH Madzi':['Madzi Village','Kaliyeka Village'],
+          'GVH Mtandire':['Mtandire Village','Chigumula Village'],
+          'GVH Mchesi':['Mchesi Village','Chilinde Village'],
+          'GVH Chilinde':['Chilinde Village','Mtengo wa Nthenga Village'],
+          'GVH Kawale':['Kawale Village','Nkhotakota Village'],
+          'GVH Area 25':['Area 25 Village','Nankhaka Village'],
+          'GVH Nsungwi':['Nsungwi Village','Champiti Village'],
+          'GVH Mpenu':['Mpenu Village','Dzaleka Village'],
+          'GVH Nambuma':['Nambuma Village','Namadzi Village'],
+          'GVH Bua':['Bua Village','Diampwe Village'],
+          'GVH Mazengera':['Mazengera Village','Mponela Village'],
+          'GVH Mpamba':['Mpamba Village','Dowa Boma Village'],
+          'GVH Chinthu':['Chinthu Village','Nkhoma Village'],
+          'GVH Katumbi':['Katumbi Village','Chikuse Village']
+        }
+      },
+      Kasungu: {
+        tas:['TA Lukwa','TA Mwase Kasungu','TA Kaomba','TA Wimbe'],
+        constituencies:{
+          'TA Lukwa':['Kasungu Central','Kasungu East'],
+          'TA Mwase Kasungu':['Kasungu North','Kasungu West'],
+          'TA Kaomba':['Kasungu South'],
+          'TA Wimbe':['Kasungu Constituency']
+        },
+        areas:{
+          'Kasungu Central':['GVH Kachenga','GVH Chibisa'],
+          'Kasungu East':['GVH Chilowamatambe','GVH Kaluluma'],
+          'Kasungu North':['GVH Mwase','GVH Njombwa'],
+          'Kasungu West':['GVH Chulu','GVH Mkanda'],
+          'Kasungu South':['GVH Kaomba','GVH Chikuse'],
+          'Kasungu Constituency':['GVH Wimbe','GVH Kapelula']
+        },
+        villages:{
+          'GVH Kachenga':['Kachenga Village','Chulu Village'],
+          'GVH Chibisa':['Chibisa Village','Kasungu Boma Village'],
+          'GVH Chilowamatambe':['Chilowamatambe Village','Kaluluma Village'],
+          'GVH Kaluluma':['Kaluluma Village','Kanyama Village'],
+          'GVH Mwase':['Mwase Village','Njombwa Village'],
+          'GVH Njombwa':['Njombwa Village','Chambo Village'],
+          'GVH Chulu':['Chulu Village','Mkanda Village'],
+          'GVH Mkanda':['Mkanda Village','Bowe Village'],
+          'GVH Kaomba':['Kaomba Village','Chikuse Village'],
+          'GVH Chikuse':['Chikuse Village','Lisasadzi Village'],
+          'GVH Wimbe':['Wimbe Village','Kapelula Village'],
+          'GVH Kapelula':['Kapelula Village','Chulu Village']
+        }
+      },
+      Dedza: {
+        tas:['TA Kachindamoto','TA Pemba','TA Tambala'],
+        constituencies:{'TA Kachindamoto':['Dedza East','Dedza Central'],'TA Pemba':['Dedza West'],'TA Tambala':['Dedza South']},
+        areas:{'Dedza East':['GVH Mtakataka','GVH Kachindamoto'],'Dedza Central':['GVH Mayani','GVH Ganya'],'Dedza West':['GVH Pemba','GVH Mua'],'Dedza South':['GVH Tambala','GVH Lobi']},
+        villages:{'GVH Mtakataka':['Mtakataka Village','Linthipe Village'],'GVH Kachindamoto':['Kachindamoto Village','Chiwalo Village'],'GVH Mayani':['Mayani Village','Dedza Boma Village'],'GVH Ganya':['Ganya Village','Chiole Village'],'GVH Pemba':['Pemba Village','Neno Village'],'GVH Mua':['Mua Village','Chongoni Village'],'GVH Tambala':['Tambala Village','Tsangano Village'],'GVH Lobi':['Lobi Village','Ntonda Village']}
+      },
+      Salima: {
+        tas:['TA Kalonga','TA Khombedza','TA Ndindi'],
+        constituencies:{'TA Kalonga':['Salima North','Salima South'],'TA Khombedza':['Salima West'],'TA Ndindi':['Salima East']},
+        areas:{'Salima North':['GVH Kalonga','GVH Salima Lakeshore'],'Salima South':['GVH Chingale','GVH Malembo'],'Salima West':['GVH Khombedza','GVH Chipoka'],'Salima East':['GVH Ndindi','GVH Mchenga']},
+        villages:{'GVH Kalonga':['Salima Boma Village','Lifuwu Village'],'GVH Salima Lakeshore':['Senga Bay Village','Makanjira Village'],'GVH Chingale':['Chingale Village','Lifidzi Village'],'GVH Malembo':['Malembo Village','Mchenga Village'],'GVH Khombedza':['Khombedza Village','Chipoka Village'],'GVH Chipoka':['Chipoka Village','Kambwiri Village'],'GVH Ndindi':['Ndindi Village','Chifunga Village'],'GVH Mchenga':['Mchenga Village','Linthipe Village']}
+      }
+    }
+  },
+  Southern: {
+    districts: {
+      Blantyre: {
+        tas:['TA Kapeni','TA Machinjiri','TA Kuntumanji','TA Lundu'],
+        constituencies:{
+          'TA Kapeni':['Blantyre City North','Blantyre City Centre'],
+          'TA Machinjiri':['Blantyre City East','Blantyre South East'],
+          'TA Kuntumanji':['Blantyre City South','Blantyre West'],
+          'TA Lundu':['Blantyre Rural East','Blantyre Rural West']
+        },
+        areas:{
+          'Blantyre City North':['GVH Ndirande','GVH Chirimba'],
+          'Blantyre City Centre':['GVH Bangwe','GVH Limbe'],
+          'Blantyre City East':['GVH Machinjiri','GVH Chigumula'],
+          'Blantyre South East':['GVH Chilomoni','GVH Kanjedza'],
+          'Blantyre City South':['GVH Mpingwe','GVH Zingwangwa'],
+          'Blantyre West':['GVH Soche','GVH Midima'],
+          'Blantyre Rural East':['GVH Lundu','GVH Katunga'],
+          'Blantyre Rural West':['GVH Nchalo','GVH Makata']
+        },
+        villages:{
+          'GVH Ndirande':['Ndirande Village','Misesa Village'],
+          'GVH Chirimba':['Chirimba Village','Nkolokosa Village'],
+          'GVH Bangwe':['Bangwe Village','Namatete Village'],
+          'GVH Limbe':['Limbe Village','Chichiri Village'],
+          'GVH Machinjiri':['Machinjiri Village','Sanjika Village'],
+          'GVH Chigumula':['Chigumula Village','Naperi Village'],
+          'GVH Chilomoni':['Chilomoni Village','Zingwangwa Village'],
+          'GVH Kanjedza':['Kanjedza Village','Likhubula Village'],
+          'GVH Mpingwe':['Mpingwe Village','Soche Village'],
+          'GVH Zingwangwa':['Zingwangwa Village','Lunzu Village'],
+          'GVH Soche':['Soche Village','Chiradzulu Village'],
+          'GVH Midima':['Midima Village','Thyolo Village'],
+          'GVH Lundu':['Lundu Village','Chikwawa Village'],
+          'GVH Katunga':['Katunga Village','Nchalo Village'],
+          'GVH Nchalo':['Nchalo Village','Ngabu Village'],
+          'GVH Makata':['Makata Village','Chiringa Village']
+        }
+      },
+      Zomba: {
+        tas:['TA Mlumbe','TA Nkhulambe','TA Kuntumanji','TA Malemia'],
+        constituencies:{
+          'TA Mlumbe':['Zomba City North','Zomba Malosa'],
+          'TA Nkhulambe':['Zomba South West','Zomba Ncheu'],
+          'TA Kuntumanji':['Zomba City Central'],
+          'TA Malemia':['Zomba East','Zomba West']
+        },
+        areas:{
+          'Zomba City North':['GVH Mlumbe','GVH Naisi'],
+          'Zomba Malosa':['GVH Malosa','GVH Mikolongwe'],
+          'Zomba South West':['GVH Nkhulambe','GVH Chiradzulu'],
+          'Zomba Ncheu':['GVH Lisanjala','GVH Zomba Lakeshore'],
+          'Zomba City Central':['GVH Nasawa','GVH Likangala'],
+          'Zomba East':['GVH Malemia','GVH Chikweo'],
+          'Zomba West':['GVH Songani','GVH Mulanje']
+        },
+        villages:{
+          'GVH Mlumbe':['Mlumbe Village','Zomba Boma Village'],
+          'GVH Naisi':['Naisi Village','Soche Village'],
+          'GVH Malosa':['Malosa Village','Mikolongwe Village'],
+          'GVH Mikolongwe':['Mikolongwe Village','Nchema Village'],
+          'GVH Nkhulambe':['Nkhulambe Village','Phalombe Village'],
+          'GVH Chiradzulu':['Chiradzulu Village','Namadzi Village'],
+          'GVH Lisanjala':['Lisanjala Village','Domasi Village'],
+          'GVH Zomba Lakeshore':['Liwonde Village','Mangochi Village'],
+          'GVH Nasawa':['Nasawa Village','Chisi Village'],
+          'GVH Likangala':['Likangala Village','Mpyupyu Village'],
+          'GVH Malemia':['Malemia Village','Chilakwi Village'],
+          'GVH Chikweo':['Chikweo Village','Mwambo Village'],
+          'GVH Songani':['Songani Village','Mulanje Village'],
+          'GVH Mulanje':['Mulanje Village','Lujeri Village']
+        }
+      },
+      Mangochi: {
+        tas:['TA Chimwala','TA Jalasi','TA Nankumba'],
+        constituencies:{'TA Chimwala':['Mangochi North','Mangochi Central'],'TA Jalasi':['Mangochi East','Mangochi South'],'TA Nankumba':['Mangochi West']},
+        areas:{'Mangochi North':['GVH Chimwala','GVH Msosa'],'Mangochi Central':['GVH Bwanali','GVH Makanjira'],'Mangochi East':['GVH Jalasi','GVH Mponda'],'Mangochi South':['GVH Chowe','GVH Namwera'],'Mangochi West':['GVH Nankumba','GVH Monkey Bay']},
+        villages:{'GVH Chimwala':['Chimwala Village','Namingomba Village'],'GVH Msosa':['Msosa Village','Matenje Village'],'GVH Bwanali':['Bwanali Village','Mangochi Boma Village'],'GVH Makanjira':['Makanjira Village','Mpondasi Village'],'GVH Jalasi':['Jalasi Village','Malindi Village'],'GVH Mponda':['Mponda Village','Chipyela Village'],'GVH Chowe':['Chowe Village','Namwera Village'],'GVH Namwera':['Namwera Village','Nkhotakota Village'],'GVH Nankumba':['Nankumba Village','Msaka Village'],'GVH Monkey Bay':['Monkey Bay Village','Cape Maclear Village']}
+      }
+    }
+  }
+};
+
+// ═══════════════════════════════════════════════════
+// FARMER DATASET (20 sample records)
+// ═══════════════════════════════════════════════════
+const allFarmers = [
+  {id:'FT-204812',name:'Agnes Phiri',nid:'49203821',region:'Southern',district:'Zomba',ta:'TA Mlumbe',constituency:'Zomba City North',area:'GVH Mlumbe',village:'Zomba Boma Village',ha:1.4,gender:'F',coupon:'Issued',status:'Verified'},
+  {id:'FT-204799',name:'John Banda',nid:'38201745',region:'Central',district:'Lilongwe',ta:'TA Njewa',constituency:'Lilongwe City North',area:'GVH Njewa',village:'Njewa Village',ha:2.1,gender:'M',coupon:'Issued',status:'Verified'},
+  {id:'FT-204790',name:'Rose Nkhoma',nid:'55192044',region:'Southern',district:'Blantyre',ta:'TA Kapeni',constituency:'Blantyre City North',area:'GVH Ndirande',village:'Ndirande Village',ha:0.8,gender:'F',coupon:'Issued',status:'Verified'},
+  {id:'FT-204754',name:'Mary Tembo',nid:'50192038',region:'Northern',district:'Mzuzu',ta:'TA Chikulamayembe',constituency:'Mzuzu Central',area:'GVH Mzuzu',village:'Chibavi Village',ha:1.6,gender:'F',coupon:'Pending',status:'Pending'},
+  {id:'FT-204731',name:'Peter Chirwa',nid:'—',region:'Central',district:'Kasungu',ta:'TA Lukwa',constituency:'Kasungu Central',area:'GVH Kachenga',village:'Kasungu Boma Village',ha:1.0,gender:'M',coupon:'None',status:'Flagged'},
+  {id:'FT-204720',name:'Grace Mbewe',nid:'41087623',region:'Central',district:'Salima',ta:'TA Kalonga',constituency:'Salima North',area:'GVH Kalonga',village:'Lifuwu Village',ha:1.2,gender:'F',coupon:'Issued',status:'Verified'},
+  {id:'FT-204715',name:'Samuel Gondwe',nid:'33445122',region:'Central',district:'Dedza',ta:'TA Kachindamoto',constituency:'Dedza East',area:'GVH Mtakataka',village:'Linthipe Village',ha:3.0,gender:'M',coupon:'Issued',status:'Verified'},
+  {id:'FT-204700',name:'Patricia Mkandawire',nid:'60223841',region:'Southern',district:'Mangochi',ta:'TA Chimwala',constituency:'Mangochi North',area:'GVH Chimwala',village:'Chimwala Village',ha:0.7,gender:'F',coupon:'Pending',status:'Pending'},
+  {id:'FT-204688',name:'Charles Mhango',nid:'44010293',region:'Central',district:'Lilongwe',ta:'TA Malili',constituency:'Lilongwe City South',area:'GVH Chinsapo',village:'Chinsapo Village',ha:1.8,gender:'M',coupon:'Issued',status:'Verified'},
+  {id:'FT-204670',name:'Edna Kalua',nid:'52334410',region:'Southern',district:'Blantyre',ta:'TA Machinjiri',constituency:'Blantyre City East',area:'GVH Machinjiri',village:'Machinjiri Village',ha:0.9,gender:'F',coupon:'Issued',status:'Verified'},
+  {id:'FT-204655',name:'Frank Mvula',nid:'37662018',region:'Central',district:'Kasungu',ta:'TA Mwase Kasungu',constituency:'Kasungu North',area:'GVH Mwase',village:'Mwase Village',ha:2.4,gender:'M',coupon:'Pending',status:'Pending'},
+  {id:'FT-204640',name:'Stella Banda',nid:'48221093',region:'Central',district:'Salima',ta:'TA Khombedza',constituency:'Salima West',area:'GVH Khombedza',village:'Khombedza Village',ha:1.1,gender:'F',coupon:'Issued',status:'Verified'},
+  {id:'FT-204625',name:'Isaac Kumwenda',nid:'56778234',region:'Southern',district:'Mangochi',ta:'TA Jalasi',constituency:'Mangochi East',area:'GVH Jalasi',village:'Jalasi Village',ha:0.6,gender:'M',coupon:'None',status:'Flagged'},
+  {id:'FT-204612',name:'Mercy Phiri',nid:'39882107',region:'Northern',district:'Mzuzu',ta:'TA Mzikubola',constituency:'Mzimba North',area:'GVH Hora',village:'Hora Village',ha:1.5,gender:'F',coupon:'Issued',status:'Verified'},
+  {id:'FT-204600',name:'David Ngwira',nid:'42991834',region:'Central',district:'Lilongwe',ta:'TA Chimutu',constituency:'Lilongwe North',area:'GVH Mchesi',village:'Mchesi Village',ha:2.2,gender:'M',coupon:'Issued',status:'Verified'},
+  {id:'FT-204588',name:'Gladys Phoya',nid:'61003928',region:'Southern',district:'Zomba',ta:'TA Nkhulambe',constituency:'Zomba South West',area:'GVH Nkhulambe',village:'Nkhulambe Village',ha:0.9,gender:'F',coupon:'Issued',status:'Verified'},
+  {id:'FT-204572',name:'Robert Kamanga',nid:'35541029',region:'Central',district:'Dedza',ta:'TA Pemba',constituency:'Dedza West',area:'GVH Pemba',village:'Pemba Village',ha:1.7,gender:'M',coupon:'Issued',status:'Verified'},
+  {id:'FT-204561',name:'Beatrice Lungu',nid:'58334102',region:'Northern',district:'Karonga',ta:'TA Kilupula',constituency:'Karonga Central',area:'GVH Mwenewenya',village:'Karonga Town Village',ha:1.3,gender:'F',coupon:'Issued',status:'Verified'},
+  {id:'FT-204549',name:'Henry Msowoya',nid:'40128834',region:'Northern',district:'Mzuzu',ta:'TA Katumbi',constituency:'Rumphi East',area:'GVH Chikulamayembe',village:'Bolero Village',ha:2.0,gender:'M',coupon:'Issued',status:'Verified'},
+  {id:'FT-204533',name:'Doris Kaunda',nid:'53668291',region:'Southern',district:'Blantyre',ta:'TA Lundu',constituency:'Blantyre Rural East',area:'GVH Lundu',village:'Lundu Village',ha:1.4,gender:'F',coupon:'Issued',status:'Verified'}
+];
+
+// ═══════════════════════════════════════════════════
+// CASCADING FILTER ENGINE
+// ═══════════════════════════════════════════════════
+function populateSelect(id, options, placeholder) {
+  const sel = document.getElementById(id);
+  sel.innerHTML = `<option value="">${placeholder}</option>`;
+  options.forEach(o => {
+    const opt = document.createElement('option');
+    opt.value = o; opt.textContent = o;
+    sel.appendChild(opt);
+  });
+  sel.disabled = options.length === 0;
+}
+
+function onRegionChange() {
+  const region = document.getElementById('f-region').value;
+  ['f-district','f-ta','f-constituency','f-area','f-village'].forEach(id => {
+    document.getElementById(id).innerHTML = `<option value="">All ${id.replace('f-','').replace('-',' ')}</option>`;
+    document.getElementById(id).disabled = true;
+  });
+  if (region && locationData[region]) {
+    populateSelect('f-district', Object.keys(locationData[region].districts), 'All Districts');
+  }
+  updateBreadcrumb(); applyFilters();
+}
+
+function onDistrictChange() {
+  const region = document.getElementById('f-region').value;
+  const district = document.getElementById('f-district').value;
+  ['f-ta','f-constituency','f-area','f-village'].forEach(id => {
+    document.getElementById(id).innerHTML = `<option value="">All</option>`;
+    document.getElementById(id).disabled = true;
+  });
+  if (region && district && locationData[region]?.districts[district]) {
+    const d = locationData[region].districts[district];
+    populateSelect('f-ta', d.tas, 'All TAs');
+  }
+  updateBreadcrumb(); applyFilters();
+}
+
+function onTAChange() {
+  const region = document.getElementById('f-region').value;
+  const district = document.getElementById('f-district').value;
+  const ta = document.getElementById('f-ta').value;
+  ['f-constituency','f-area','f-village'].forEach(id => {
+    document.getElementById(id).innerHTML = `<option value="">All</option>`;
+    document.getElementById(id).disabled = true;
+  });
+  if (region && district && ta) {
+    const consts = locationData[region]?.districts[district]?.constituencies[ta] || [];
+    populateSelect('f-constituency', consts, 'All Constituencies');
+  }
+  updateBreadcrumb(); applyFilters();
+}
+
+function onConstituencyChange() {
+  const region = document.getElementById('f-region').value;
+  const district = document.getElementById('f-district').value;
+  const constituency = document.getElementById('f-constituency').value;
+  ['f-area','f-village'].forEach(id => {
+    document.getElementById(id).innerHTML = `<option value="">All</option>`;
+    document.getElementById(id).disabled = true;
+  });
+  if (region && district && constituency) {
+    const areas = locationData[region]?.districts[district]?.areas[constituency] || [];
+    populateSelect('f-area', areas, 'All Areas/GVH');
+  }
+  updateBreadcrumb(); applyFilters();
+}
+
+function onAreaChange() {
+  const region = document.getElementById('f-region').value;
+  const district = document.getElementById('f-district').value;
+  const area = document.getElementById('f-area').value;
+  document.getElementById('f-village').innerHTML = '<option value="">All Villages</option>';
+  document.getElementById('f-village').disabled = true;
+  if (region && district && area) {
+    const villages = locationData[region]?.districts[district]?.villages[area] || [];
+    populateSelect('f-village', villages, 'All Villages');
+  }
+  updateBreadcrumb(); applyFilters();
+}
+
+function onVillageChange() { updateBreadcrumb(); applyFilters(); }
+
+function updateBreadcrumb() {
+  const r = document.getElementById('f-region').value;
+  const d = document.getElementById('f-district').value;
+  const ta = document.getElementById('f-ta').value;
+  const c = document.getElementById('f-constituency').value;
+  const a = document.getElementById('f-area').value;
+  const v = document.getElementById('f-village').value;
+
+  const show = (id, text) => {
+    const el = document.getElementById(id);
+    el.style.display = text ? 'inline' : 'none';
+    if (text) el.querySelector('span').textContent = text;
+  };
+  show('bc-region', r);
+  show('bc-district', d);
+  show('bc-ta', ta);
+  show('bc-const', c);
+  show('bc-area', a);
+  show('bc-village', v);
+}
+
+function resetToNational() { clearAllFilters(); }
+function resetToRegion() {
+  document.getElementById('f-district').value='';
+  onDistrictChange();
+}
+function resetToDistrict() {
+  document.getElementById('f-ta').value='';
+  onTAChange();
+}
+function resetToTA() {
+  document.getElementById('f-constituency').value='';
+  onConstituencyChange();
+}
+
+function clearAllFilters() {
+  ['f-region','f-district','f-ta','f-constituency','f-area','f-village','f-status','f-gender'].forEach(id => {
+    const el = document.getElementById(id);
+    el.value = '';
+  });
+  document.getElementById('f-search').value = '';
+  ['f-district','f-ta','f-constituency','f-area','f-village'].forEach(id => {
+    document.getElementById(id).innerHTML = `<option value="">All</option>`;
+    document.getElementById(id).disabled = true;
+  });
+  updateBreadcrumb(); applyFilters();
+}
+
+function applyFilters() {
+  const region = document.getElementById('f-region').value;
+  const district = document.getElementById('f-district').value;
+  const ta = document.getElementById('f-ta').value;
+  const constituency = document.getElementById('f-constituency').value;
+  const area = document.getElementById('f-area').value;
+  const village = document.getElementById('f-village').value;
+  const status = document.getElementById('f-status').value;
+  const gender = document.getElementById('f-gender').value;
+  const search = document.getElementById('f-search').value.toLowerCase();
+
+  const filtered = allFarmers.filter(f => {
+    if (region && f.region !== region) return false;
+    if (district && f.district !== district) return false;
+    if (ta && f.ta !== ta) return false;
+    if (constituency && f.constituency !== constituency) return false;
+    if (area && f.area !== area) return false;
+    if (village && f.village !== village) return false;
+    if (status && f.status !== status) return false;
+    if (gender && f.gender !== gender) return false;
+    if (search && !f.name.toLowerCase().includes(search) && !f.id.toLowerCase().includes(search) && !f.nid.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  renderTable(filtered);
+  updateSummaryStats(filtered);
+  updateViewTitle(region, district, ta, constituency, area, village, filtered.length);
+}
+
+function renderTable(farmers) {
+  const tbody = document.getElementById('reg-tbody');
+  const empty = document.getElementById('reg-empty');
+  if (farmers.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    document.getElementById('reg-page-info').textContent = '0 results';
+    return;
+  }
+  empty.style.display = 'none';
+  document.getElementById('reg-page-info').textContent = `Showing 1–${Math.min(farmers.length,20)} of ${farmers.length} results`;
+
+  tbody.innerHTML = farmers.map(f => {
+    const statusClass = f.status==='Verified'?'green':f.status==='Pending'?'amber':'red';
+    const couponClass = f.coupon==='Issued'?'green':f.coupon==='Pending'?'amber':'gray';
+    const genderLabel = f.gender==='F'?'Female':'Male';
+    const actionBtn = f.status==='Flagged'
+      ? `<button class="btn danger" style="font-size:10px;padding:3px 8px" onclick="showToast('Opening investigation for ${f.name}')">Investigate</button>`
+      : `<button class="btn" style="font-size:10px;padding:3px 8px" onclick="showToast('Viewing ${f.name}')">View</button>`;
+    return `<tr>
+      <td class="mono">${f.id}</td>
+      <td style="white-space:nowrap">${f.name}</td>
+      <td class="mono">${f.nid}</td>
+      <td>${f.district}</td>
+      <td style="font-size:11px;color:var(--text-2)">${f.ta}</td>
+      <td style="font-size:11px;color:var(--text-2)">${f.constituency}</td>
+      <td style="font-size:11px;color:var(--text-2)">${f.area}</td>
+      <td style="font-size:11px;color:var(--text-2)">${f.village}</td>
+      <td>${f.ha}</td>
+      <td><span class="badge ${f.gender==='F'?'blue':'gray'}" style="font-size:9px">${genderLabel}</span></td>
+      <td><span class="badge ${couponClass}">${f.coupon}</span></td>
+      <td><span class="badge ${statusClass}">${f.status}</span></td>
+      <td>${actionBtn}</td>
+    </tr>`;
+  }).join('');
+}
+
+function updateSummaryStats(farmers) {
+  document.getElementById('reg-count').textContent = farmers.length;
+  document.getElementById('reg-verified').textContent = farmers.filter(f=>f.status==='Verified').length;
+  document.getElementById('reg-pending').textContent = farmers.filter(f=>f.status==='Pending').length;
+  document.getElementById('reg-flagged').textContent = farmers.filter(f=>f.status==='Flagged').length;
+}
+
+function updateViewTitle(region, district, ta, constituency, area, village, count) {
+  const titleEl = document.getElementById('reg-view-title');
+  const subEl = document.getElementById('reg-view-sub');
+  let title = 'All Farmers — National View';
+  let sub = `Showing all ${count} sample records · 847,302 total in database`;
+  if (village) { title=`Village: ${village}`; sub=`${village} · ${area} · ${district} · ${count} farmers shown`; }
+  else if (area) { title=`Area/GVH: ${area}`; sub=`${area} · ${constituency} · ${district} · ${count} farmers shown`; }
+  else if (constituency) { title=`Constituency: ${constituency}`; sub=`${constituency} · ${ta} · ${district} · ${count} farmers shown`; }
+  else if (ta) { title=`Traditional Authority: ${ta}`; sub=`${ta} · ${district} · ${region} Region · ${count} farmers shown`; }
+  else if (district) { title=`District: ${district}`; sub=`${district} District · ${region} Region · ${count} farmers shown`; }
+  else if (region) { title=`${region} Region`; sub=`All districts in ${region} Region · ${count} farmers shown`; }
+  titleEl.textContent = title;
+  subEl.textContent = sub;
+}
+
+// Init registry on page load
+function initRegistry() { renderTable(allFarmers); updateSummaryStats(allFarmers); }
+initRegistry();
+
+function captureGPS() {
+  document.getElementById('gps-lat').value = (-14.0 - Math.random()).toFixed(4);
+  document.getElementById('gps-lng').value = (33.5 + Math.random()).toFixed(4);
+  showToast('GPS coordinates captured from device');
+}
+
+function registerFarmer() {
+  document.getElementById('reg-success').style.display = 'block';
+  showToast('Farmer registered successfully! Coupon FT-C10041 issued.');
+}
+
+function verifyCoupon() {
+  document.getElementById('verify-result').style.display = 'block';
+}
+</script>
+</body>
+</html>
